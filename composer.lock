@@ -171,27 +171,26 @@
     "packages-dev": [
         {
             "name": "arts/elementor-stubs",
-            "version": "v4.3.5",
+            "version": "v4.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/artkrsk/elementor-stubs.git",
-                "reference": "91dd4da92ab9631314b5b5409cdffdbcd6c62e9e"
+                "reference": "7b1889bd7075e02839f2eb025c610e062699547d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/artkrsk/elementor-stubs/zipball/91dd4da92ab9631314b5b5409cdffdbcd6c62e9e",
-                "reference": "91dd4da92ab9631314b5b5409cdffdbcd6c62e9e",
+                "url": "https://api.github.com/repos/artkrsk/elementor-stubs/zipball/7b1889bd7075e02839f2eb025c610e062699547d",
+                "reference": "7b1889bd7075e02839f2eb025c610e062699547d",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.0",
                 "php-stubs/woocommerce-stubs": "^10.5 || ^11.0",
-                "php-stubs/wordpress-stubs": "^6.9",
+                "php-stubs/wordpress-stubs": "^6.9 || ^7.0",
                 "php-stubs/wp-cli-stubs": "^2.12"
             },
             "require-dev": {
-                "captainhook/captainhook": "^5.27",
-                "ergebnis/composer-normalize": "^2.48",
+                "captainhook/captainhook": "^5.29.3",
                 "php-stubs/generator": "^0.8 || ^0.9",
                 "phpstan/phpstan": "^2.0",
                 "phpunit/phpunit": "^9.5",
@@ -226,7 +225,7 @@
             ],
             "support": {
                 "issues": "https://github.com/artkrsk/elementor-stubs/issues",
-                "source": "https://github.com/artkrsk/elementor-stubs/tree/v4.3.5"
+                "source": "https://github.com/artkrsk/elementor-stubs/tree/v4.4.2"
             },
             "funding": [
                 {
@@ -234,7 +233,8 @@
                     "type": "buy_me_a_coffee"
                 }
             ],
-            "time": "2026-10-15T03:48:19+00:00"
+            "time": "2026-11-24T21:00:34+00:00",
+            "published-time": "2026-11-24T21:00:43+00:00"
         },
         {
             "name": "arts/wp-plugin-standards",
@@ -2386,7 +2386,8 @@
                 "issues": "https://github.com/php-stubs/wp-cli-stubs/issues",
                 "source": "https://github.com/php-stubs/wp-cli-stubs/tree/v2.12.0"
             },
-            "time": "2025-06-10T09:58:05+00:00"
+            "time": "2025-06-10T09:58:05+00:00",
+            "published-time": "2025-06-10T09:59:35+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",
