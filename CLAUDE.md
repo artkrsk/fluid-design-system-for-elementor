@@ -127,7 +127,9 @@ output (elementor/elementor#37468), so never call `add_repeater_row()` directly 
 - Filters into the `arts/elementor_extension/*` framework (tabs, plugin config, strings).
 
 **Editor AJAX actions** (`arts_fluid_design_system_*`): `presets`, `get_groups`, `save_preset`,
-`update_preset`.
+`update_preset`. Elementor's `elementor_ajax` checks only the nonce, which any logged-in user gets: reads gate
+on `edit_posts`, writes on the Kit's `is_editable_by_current_user()` and a unit allowlist (Elementor writes
+`{{min.unit}}` into the Kit CSS unescaped).
 
 **Internal JS hook system** — registered as `$e` component namespace
 `fluid-design-system-for-elementor-hooks`. Before/After hooks intercept
