@@ -34,6 +34,8 @@ class Module extends Module_Base {
 	const ACTION_GET_GROUPS    = 'arts_fluid_design_system_get_groups';
 	const ACTION_UPDATE_PRESET = 'arts_fluid_design_system_update_preset';
 
+	const UNITS = array( 'px', 'rem', 'em', '%', 'vw', 'vh' );
+
 	/** @return Module */
 	public static function instance() {
 		if ( is_null( self::$instance ) ) {
@@ -334,9 +336,7 @@ class Module extends Module_Base {
 	 * @throws \Exception On validation/permission failure.
 	 */
 	public static function ajax_save_fluid_preset( $data ): array {
-		if ( ! current_user_can( 'edit_posts' ) ) {
-			throw new \Exception( esc_html__( 'Access denied.', 'fluid-design-system-for-elementor' ) );
-		}
+		$kit = self::get_editable_kit();
 
 		$required_fields = array( 'title', 'min_size', 'min_unit', 'max_size', 'max_unit' );
 		foreach ( $required_fields as $field ) {
@@ -346,11 +346,6 @@ class Module extends Module_Base {
 			}
 		}
 
-		$kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
-		if ( ! $kit instanceof \Elementor\Core\Kits\Documents\Kit ) {
-			throw new \Exception( esc_html__( 'Invalid Kit instance.', 'fluid-design-system-for-elementor' ) );
-		}
-
 		$preset_id = ! empty( $data['id'] ) && is_string( $data['id'] ) ? sanitize_key( $data['id'] ) : 'fluid-' . wp_generate_uuid4();
 
 		$preset_item = array(
@@ -358,11 +353,11 @@ class Module extends Module_Base {
 			'title' => is_string( $data['title'] ) ? sanitize_text_field( $data['title'] ) : '',
 			'min'   => array(
 				'size' => is_numeric( $data['min_size'] ) ? floatval( $data['min_size'] ) : 0,
-				'unit' => is_string( $data['min_unit'] ) ? sanitize_text_field( $data['min_unit'] ) : 'px',
+				'unit' => self::get_valid_unit( $data['min_unit'] ),
 			),
 			'max'   => array(
 				'size' => is_numeric( $data['max_size'] ) ? floatval( $data['max_size'] ) : 0,
-				'unit' => is_string( $data['max_unit'] ) ? sanitize_text_field( $data['max_unit'] ) : 'px',
+				'unit' => self::get_valid_unit( $data['max_unit'] ),
 			),
 		);
 
@@ -420,9 +415,7 @@ class Module extends Module_Base {
 	 * @throws \Exception On validation/permission failure.
 	 */
 	public static function ajax_update_fluid_preset( $data ): array {
-		if ( ! current_user_can( 'edit_posts' ) ) {
-			throw new \Exception( esc_html__( 'Access denied.', 'fluid-design-system-for-elementor' ) );
-		}
+		$kit = self::get_editable_kit();
 
 		$required = array( 'preset_id', 'title', 'min_size', 'min_unit', 'max_size', 'max_unit', 'group' );
 		foreach ( $required as $field ) {
@@ -430,11 +423,6 @@ class Module extends Module_Base {
 				/* translators: %s: Field name */
 				throw new \Exception( sprintf( esc_html__( 'Missing required field: %s', 'fluid-design-system-for-elementor' ), esc_html( $field ) ) );
 			}
-		}
-
-		$kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
-		if ( ! $kit instanceof \Elementor\Core\Kits\Documents\Kit ) {
-			throw new \Exception( esc_html__( 'Invalid Kit instance.', 'fluid-design-system-for-elementor' ) );
 		}
 
 		$preset_id  = isset( $data['preset_id'] ) && is_string( $data['preset_id'] ) ? sanitize_key( $data['preset_id'] ) : '';
@@ -445,11 +433,11 @@ class Module extends Module_Base {
 			'title' => isset( $data['title'] ) && is_string( $data['title'] ) ? sanitize_text_field( $data['title'] ) : '',
 			'min'   => array(
 				'size' => isset( $data['min_size'] ) && is_numeric( $data['min_size'] ) ? floatval( $data['min_size'] ) : 0,
-				'unit' => isset( $data['min_unit'] ) && is_string( $data['min_unit'] ) ? sanitize_text_field( $data['min_unit'] ) : 'px',
+				'unit' => self::get_valid_unit( $data['min_unit'] ),
 			),
 			'max'   => array(
 				'size' => isset( $data['max_size'] ) && is_numeric( $data['max_size'] ) ? floatval( $data['max_size'] ) : 0,
-				'unit' => isset( $data['max_unit'] ) && is_string( $data['max_unit'] ) ? sanitize_text_field( $data['max_unit'] ) : 'px',
+				'unit' => self::get_valid_unit( $data['max_unit'] ),
 			),
 		);
 
@@ -461,5 +449,39 @@ class Module extends Module_Base {
 			'title'      => $updated_fields['title'],
 			'control_id' => $control_id,
 		);
+	}
+
+	/**
+	 * Active Kit, if the current user may edit it: Elementor's own Site Settings gate
+	 * (edit_theme_options plus edit rights on the Kit post), not edit_posts.
+	 *
+	 * @throws \Exception On missing Kit or permission failure.
+	 */
+	private static function get_editable_kit(): \Elementor\Core\Kits\Documents\Kit {
+		$kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
+		if ( ! $kit instanceof \Elementor\Core\Kits\Documents\Kit ) {
+			throw new \Exception( esc_html__( 'Invalid Kit instance.', 'fluid-design-system-for-elementor' ) );
+		}
+
+		if ( ! $kit->is_editable_by_current_user() ) {
+			throw new \Exception( esc_html__( 'Access denied.', 'fluid-design-system-for-elementor' ) );
+		}
+
+		return $kit;
+	}
+
+	/**
+	 * Elementor writes the unit into the Kit CSS verbatim, so only the units the preset controls offer pass.
+	 *
+	 * @param mixed $unit Raw unit from the request.
+	 * @throws \Exception On any other unit.
+	 */
+	private static function get_valid_unit( $unit ): string {
+		$unit = is_string( $unit ) ? strtolower( $unit ) : '';
+		if ( ! in_array( $unit, self::UNITS, true ) ) {
+			throw new \Exception( esc_html__( 'Invalid unit.', 'fluid-design-system-for-elementor' ) );
+		}
+
+		return $unit;
 	}
 }
