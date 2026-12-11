@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.2 – December 11, 2026
+
+* security: creating or editing presets from the Elementor editor now requires permission to edit Site Settings. Thanks to kta1kri for the report.
+* security: preset units are limited to px, rem, em, %, vw and vh.
+
 ## 2.7.1 – November 24, 2026
 
 * improved: full compatibility with WordPress 7.2

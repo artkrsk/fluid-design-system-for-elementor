@@ -4,7 +4,7 @@ Tags: typography, spacing, responsive, fluid, elementor
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.7.1
+Stable tag: 2.7.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 Text Domain: fluid-design-system-for-elementor
@@ -204,7 +204,7 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 
 == Changelog ==
 
-= 2.7.2 =
+= 2.7.2 – December 11, 2026 =
 * security: creating or editing presets from the Elementor editor now requires permission to edit Site Settings. Thanks to kta1kri for the report.
 * security: preset units are limited to px, rem, em, %, vw and vh.
 
