@@ -9,6 +9,13 @@ overrides:
   source-map-js: ^1.2.2
   vitepress>vite: ^8.2.0
   vitest>vite: ^8.0.16
+  # The newest upstream releases still pin these to vulnerable versions:
+  # @php-wasm/node pins ws 8.21.0
+  ws: ^8.23.0
+  # @wordpress/env pins rimraf 5 (glob 10, minimatch 9)
+  '@wordpress/env>rimraf': ^6.1.4
+  # archiver pins readdir-glob 3 (minimatch 10)
+  'archiver>readdir-glob': ^4.0.0
 
 allowBuilds:
   # sass pulls @parcel/watcher for its own CLI --watch, which this build never uses
