@@ -3,7 +3,7 @@
   "version": "2.7.2",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=24"
   },
@@ -17,25 +17,25 @@
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "@artemsemkin/elementor-types": "^2.0.0",
+    "@artemsemkin/elementor-types": "^2.1.0",
     "@arts/wp-plugin-tooling": "github:artkrsk/wp-plugin-tooling",
-    "@biomejs/biome": "2.6.10",
-    "@playwright/test": "^1.61.1",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "^1.66.0",
     "@types/jquery": "^4.0.1",
-    "@types/node": "^26.1.1",
+    "@types/node": "^26.6.12",
     "@types/select2": "^4.0.63",
     "@types/underscore": "^1.13.0",
-    "@vitest/coverage-v8": "^5.0.0",
-    "@wordpress/env": "^12.0.0",
-    "fallow": "^3.15.0",
-    "jsdom": "^31.0.0",
-    "knip": "^6.32.2",
-    "lefthook": "^2.1.10",
-    "medium-zoom": "^1.1.0",
-    "stylelint": "^18.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@wordpress/env": "^12.3.0",
+    "fallow": "^3.57.0",
+    "jsdom": "^31.2.0",
+    "knip": "^6.55.0",
+    "lefthook": "^2.3.2",
+    "medium-zoom": "^1.1.2",
+    "stylelint": "^18.2.0",
     "typescript": "^7.0.2",
-    "vitepress": "^2.0.0-alpha.17",
+    "vitepress": "^2.0.0-alpha.21",
     "vitepress-plugin-lightbox": "^1.0.3",
-    "vitest": "^5.0.0"
+    "vitest": "^5.1.2"
   }
 }
