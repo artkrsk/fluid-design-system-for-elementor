@@ -33,3 +33,7 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@artemsemkin/elementor-types@2.0.0'
+
+permissions:
+  fallow:
+    skills: true
