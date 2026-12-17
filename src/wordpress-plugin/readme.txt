@@ -4,7 +4,7 @@ Tags: typography, spacing, responsive, fluid, elementor
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.7.2
+Stable tag: 2.8.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 Text Domain: fluid-design-system-for-elementor
@@ -204,7 +204,7 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 
 == Changelog ==
 
-= 2.8.0 =
+= 2.8.0 – December 17, 2026 =
 * added: AI assistants can change an existing preset's min and max sizes.
 * fixed: preset changes and deletions made by AI assistants show on the site right away.
 
