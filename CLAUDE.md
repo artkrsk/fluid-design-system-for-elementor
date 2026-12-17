@@ -174,8 +174,8 @@ save   (After):  DataManager.invalidate()
 ## Gotchas / invariants
 
 - **Never bypass the Kit API.** Create via `KitRepeaterService::add_item()`; update/delete/move via
-  `KitRepeaterService`, which saves through the Kit (`page`) settings manager **and** mirrors to the
-  autosave document. Writing Kit meta directly desyncs the open editor. The admin cross-group snapshot
+  `KitRepeaterService`, which saves through the Kit (`page`) settings manager (meta only, so it then
+  deletes the cached Kit CSS) **and** mirrors to the autosave document. Writing Kit meta directly desyncs the open editor. The admin cross-group snapshot
   (`Admin/Tabs/Groups/AJAX`) is the lone exception — it rewrites the whole settings array through the
   `page` manager and does **not** mirror to autosave.
 - **AbortController cleanup is mandatory.** Control-view `onDestroy()` must `abort()` every per-setting
@@ -207,6 +207,9 @@ save   (After):  DataManager.invalidate()
   `fluid-design-system-for-elementor.php`) and zipped to `dist/`; JS/CSS compile to
   `src/php/libraries/fluid-design-system-for-elementor/` (slug-derived — the enqueue paths in
   `Managers/Compatibility.php` must match).
+- **wp-env** (ports 8882/8883) mounts `./dist/<slug>`, not `src/`: `pnpm build` before `wp-env start|run`,
+  and `wp-env stop` before rebuilding, since its `tests` mapping mounts into `dist/` and the build then fails
+  with `EACCES … dist/<slug>/tests`.
 
 ## Release & version stamping
 

@@ -163,7 +163,7 @@ The plugin registers a dedicated [MCP](https://modelcontextprotocol.io/) server 
 | `fluid/list-presets`         | Lists presets across all or a specific group         |
 | `fluid/get-preset`           | Returns a single preset by ID                        |
 | `fluid/create-preset`        | Creates a preset (plugin computes the clamp formula) |
-| `fluid/update-preset`        | Renames a preset or moves it to another group        |
+| `fluid/update-preset`        | Changes a preset's title, min/max sizes or group     |
 | `fluid/delete-preset`        | Removes a preset                                     |
 | `fluid/move-preset-to-group` | Moves a preset between groups atomically             |
 
