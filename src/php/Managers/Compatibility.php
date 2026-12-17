@@ -20,7 +20,7 @@ use Arts\FluidDesignSystem\Base\Manager as BaseManager;
  * @since 1.0.0
  */
 class Compatibility extends BaseManager {
-	/** @var string */
+	/** @var non-empty-string */
 	private $handle = 'arts-fluid-design-system-editor';
 
 	/** Hooked to elementor/editor/before_enqueue_scripts. */
