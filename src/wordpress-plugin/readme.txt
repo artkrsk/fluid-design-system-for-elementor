@@ -204,6 +204,10 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 
 == Changelog ==
 
+= 2.8.0 =
+* added: AI assistants can change an existing preset's min and max sizes.
+* fixed: preset changes and deletions made by AI assistants show on the site right away.
+
 = 2.7.2 – December 11, 2026 =
 * security: creating or editing presets from the Elementor editor now requires permission to edit Site Settings. Thanks to kta1kri for the report.
 * security: preset units are limited to px, rem, em, %, vw and vh.

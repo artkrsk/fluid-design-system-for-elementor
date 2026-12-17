@@ -26,6 +26,9 @@ class Abilities extends BaseManager {
 
 	const CATEGORY = 'fluid-design-system';
 
+	/** Mirrors Fluid\Module::UNITS, which extends an Elementor class and can't load while Elementor is inactive. */
+	const UNITS = array( 'px', 'rem', 'em', '%', 'vw', 'vh' );
+
 	/** Registers the fluid-design-system ability category. */
 	public function register_category(): void {
 		if ( ! function_exists( 'wp_register_ability_category' ) ) {
@@ -652,7 +655,7 @@ class Abilities extends BaseManager {
 						),
 						'min_unit' => array(
 							'type'        => 'string',
-							'enum'        => array( 'px', 'rem', 'em', '%', 'vw', 'vh' ),
+							'enum'        => self::UNITS,
 							'description' => __( 'Unit for min_size.', 'fluid-design-system-for-elementor' ),
 						),
 						'max_size' => array(
@@ -661,7 +664,7 @@ class Abilities extends BaseManager {
 						),
 						'max_unit' => array(
 							'type'        => 'string',
-							'enum'        => array( 'px', 'rem', 'em', '%', 'vw', 'vh' ),
+							'enum'        => self::UNITS,
 							'description' => __( 'Unit for max_size.', 'fluid-design-system-for-elementor' ),
 						),
 						'group_id' => array(
@@ -737,7 +740,7 @@ class Abilities extends BaseManager {
 			'fluid/update-preset',
 			array(
 				'label'               => __( 'Update Preset', 'fluid-design-system-for-elementor' ),
-				'description'         => __( 'Renames a preset or moves it to another group. Fluid values (min/max) can only be set at creation time via this API.', 'fluid-design-system-for-elementor' ),
+				'description'         => __( 'Renames a preset, changes its min/max sizes, or moves it to another group. Omitted fields keep their stored values. The preset keeps its ID, so every element using it picks up the change.', 'fluid-design-system-for-elementor' ),
 				'category'            => self::CATEGORY,
 				'permission_callback' => array( $this, 'can_manage' ),
 				'execute_callback'    => array( $this, 'execute_update_preset' ),
@@ -756,6 +759,24 @@ class Abilities extends BaseManager {
 							'type'        => 'string',
 							'minLength'   => 1,
 							'description' => __( 'New display name for the preset.', 'fluid-design-system-for-elementor' ),
+						),
+						'min_size'     => array(
+							'type'        => 'number',
+							'description' => __( 'New minimum size value (at the smallest breakpoint).', 'fluid-design-system-for-elementor' ),
+						),
+						'min_unit'     => array(
+							'type'        => 'string',
+							'enum'        => self::UNITS,
+							'description' => __( 'New unit for the minimum size.', 'fluid-design-system-for-elementor' ),
+						),
+						'max_size'     => array(
+							'type'        => 'number',
+							'description' => __( 'New maximum size value (at the largest breakpoint).', 'fluid-design-system-for-elementor' ),
+						),
+						'max_unit'     => array(
+							'type'        => 'string',
+							'enum'        => self::UNITS,
+							'description' => __( 'New unit for the maximum size.', 'fluid-design-system-for-elementor' ),
 						),
 						'new_group_id' => array(
 							'type'        => 'string',
@@ -801,14 +822,38 @@ class Abilities extends BaseManager {
 		$new_group_id = $input['new_group_id'] ?? null;
 
 		try {
-			// Rename if title provided
+			$item           = KitRepeaterService::get_item( $kit, $control_id, $preset_id );
+			$updated_fields = array();
+
 			if ( $new_title !== null ) {
-				KitRepeaterService::update_item(
-					$kit,
-					$control_id,
-					$preset_id,
-					array( 'title' => sanitize_text_field( $new_title ) )
-				);
+				$updated_fields['title'] = sanitize_text_field( $new_title );
+			}
+
+			foreach ( array( 'min', 'max' ) as $edge ) {
+				$size = $input[ $edge . '_size' ] ?? null;
+				$unit = $input[ $edge . '_unit' ] ?? null;
+
+				if ( $size === null && $unit === null ) {
+					continue;
+				}
+
+				// update_item() replaces min/max whole, so start from the stored value to keep the half not given.
+				/** @var array<string, mixed> $value */
+				$value = is_array( $item[ $edge ] ?? null ) ? $item[ $edge ] : array();
+
+				if ( is_numeric( $size ) ) {
+					$value['size'] = floatval( $size );
+				}
+
+				if ( is_string( $unit ) ) {
+					$value['unit'] = sanitize_text_field( $unit );
+				}
+
+				$updated_fields[ $edge ] = $value;
+			}
+
+			if ( ! empty( $updated_fields ) ) {
+				KitRepeaterService::update_item( $kit, $control_id, $preset_id, $updated_fields );
 			}
 
 			// Move if new group provided

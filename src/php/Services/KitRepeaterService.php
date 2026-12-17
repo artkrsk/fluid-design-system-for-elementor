@@ -246,6 +246,8 @@ class KitRepeaterService {
 			$kit_id = $kit->get_id();
 			if ( is_int( $kit_id ) ) {
 				$page_settings_manager->save_settings( $document_settings, $kit_id );
+				// save_settings() writes only the meta: drop the cached Kit CSS so the next page load rebuilds it, as Kit::add_repeater_row() does.
+				( new \Elementor\Core\Files\CSS\Post( $kit_id ) )->delete();
 			}
 		}
 	}
