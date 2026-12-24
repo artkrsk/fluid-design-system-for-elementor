@@ -61,8 +61,9 @@ class Plugin extends BasePlugin {
 	/** Registers filters for ArtsElementorExtension integration. */
 	protected function do_after_init_managers(): void {
 		add_filter( 'arts/elementor_extension/tabs/tabs', array( $this->managers->options, 'get_elementor_site_settings_tabs' ) );
-		add_filter( 'arts/elementor_extension/plugin/config', array( $this->managers->extension, 'filter_plugin_config' ) );
-		add_filter( 'arts/elementor_extension/plugin/strings', array( $this->managers->extension, 'get_strings' ) );
+		// arts/base builds these two names from the extension's class, which Strauss prefixes: ArtsFluidDS\Arts\ElementorExtension\Plugin.
+		add_filter( 'artsfluidds/arts/elementorextension/plugin/config', array( $this->managers->extension, 'filter_plugin_config' ) );
+		add_filter( 'artsfluidds/arts/elementorextension/plugin/strings', array( $this->managers->extension, 'get_strings' ) );
 	}
 
 	protected function add_actions(): void {

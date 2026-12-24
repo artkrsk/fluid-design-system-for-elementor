@@ -204,6 +204,10 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 
 == Changelog ==
 
+= 2.8.1 =
+* fixed: sites with Elementor older than 3.27 now see a notice about the required version.
+* fixed: the notices about Elementor now show this plugin's name instead of "Arts Elementor Extension".
+
 = 2.8.0 – December 17, 2026 =
 * added: AI assistants can change an existing preset's min and max sizes.
 * fixed: preset changes and deletions made by AI assistants show on the site right away.

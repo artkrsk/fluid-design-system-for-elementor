@@ -124,7 +124,9 @@ output (elementor/elementor#37468), so never call `add_repeater_row()` directly 
   `fluid_design_system_ajax_nonce`).
 - `wp_abilities_api_init`, `wp_abilities_api_categories_init`, `wp_after_execute_ability`,
   `mcp_adapter_init` — all no-ops when those APIs are absent.
-- Filters into the `arts/elementor_extension/*` framework (tabs, plugin config, strings).
+- Filters into the bundled `arts/elementor-extension`: `arts/elementor_extension/tabs/tabs` (Site Settings tab), and
+  `artsfluidds/arts/elementorextension/plugin/{config,strings}` (minimum versions and name in its admin notices).
+  arts/base builds the last two from the Strauss-prefixed class name, so they carry the prefix and no underscore.
 
 **Editor AJAX actions** (`arts_fluid_design_system_*`): `presets`, `get_groups`, `save_preset`,
 `update_preset`. Elementor's `elementor_ajax` checks only the nonce, which any logged-in user gets: reads gate
