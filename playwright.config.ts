@@ -14,7 +14,7 @@ export default defineConfig({
   /* Fail fast in CI: stop after the first failure (namespace conflict = critical);
      locally the whole suite runs.
      PLAYWRIGHT_MAX_FAILURES overrides for runs that should keep going after a
-     flake, e.g. the weekly cross-browser job. */
+     flake. */
   maxFailures: process.env.PLAYWRIGHT_MAX_FAILURES
     ? Number(process.env.PLAYWRIGHT_MAX_FAILURES)
     : process.env.CI
@@ -27,9 +27,9 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    // The default navigation timeout is 30s; bump it for the slow self-hosted runner so
-    // a sluggish page load doesn't flake the suite. Covers every page.goto / waitForURL /
-    // waitForLoadState (e.g. the heavy Elementor editor and wp-admin pages).
+    // Generous navigation timeout so a sluggish page load on the CI runner doesn't flake the
+    // suite. Covers every page.goto / waitForURL / waitForLoadState (e.g. the heavy Elementor
+    // editor and wp-admin pages).
     navigationTimeout: 60000
   },
   /* metadata.typedArithmetic pins which clamp() term a project must render (see the

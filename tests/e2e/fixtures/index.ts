@@ -4,15 +4,12 @@ import { WPAdminPage } from '../pages/wp-admin'
 import { TYPED_ARITHMETIC_QUERY } from './test-data'
 
 export { emptyKitPresets, resetTestState } from './reset'
-// Re-export test data and the state-reset helper for convenience
 export * from './test-data'
 
 /**
  * Wait for WordPress admin page to be ready.
  *
- * WordPress admin has continuous background requests (heartbeat API, autosave)
- * that prevent 'networkidle' from ever resolving, especially in Firefox.
- * This utility uses 'load' state + explicit selector wait for reliability.
+ * Uses 'load' state + an explicit selector wait.
  *
  * @param page - Playwright page object
  * @param selector - Optional selector to wait for (defaults to #wpbody-content)

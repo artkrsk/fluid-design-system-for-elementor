@@ -17,7 +17,8 @@ use Arts\FluidDesignSystem\Managers\GroupsData;
 use ArtsFluidDS\Arts\Utilities\Utilities;
 
 /**
- * Handles synchronous form submissions: batch saves, create/delete actions.
+ * Handles synchronous form submissions: batch saves, create/delete actions. The batch save also
+ * serves the save_all_changes AJAX action.
  */
 class Handlers extends BaseManager {
 	/**
@@ -34,7 +35,7 @@ class Handlers extends BaseManager {
 		$changes_saved = false;
 
 		// Step 1: Capture the original group order with temporary IDs
-		// Nonce verification is handled in handle_group_actions()
+		// Nonce verification is handled by the callers: handle_group_actions() and AJAX::handle_ajax_requests()
 		$original_order_raw = isset( $_POST['group_order'] ) && is_array( $_POST['group_order'] ) ? wp_unslash( $_POST['group_order'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$original_order     = array();
 		foreach ( $original_order_raw as $item ) {
@@ -59,7 +60,6 @@ class Handlers extends BaseManager {
 		$temp_id_to_real_id = array();
 
 		if ( isset( $_POST['new_groups'] ) && is_array( $_POST['new_groups'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			// Unslash immediately when assigning
 			$new_groups_raw = isset( $_POST['new_groups'] ) ? wp_unslash( $_POST['new_groups'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 			$new_group_names        = array();
@@ -93,7 +93,6 @@ class Handlers extends BaseManager {
 						continue;
 					}
 
-					// Check for duplicate names
 					if ( GroupsData::is_group_name_taken( $name ) ) {
 						$this->managers->notices->add_notice(
 							sprintf(
@@ -106,7 +105,6 @@ class Handlers extends BaseManager {
 						continue;
 					}
 
-					// Create the group
 					$group_id = $this->managers->data->create_group( $name, $description );
 					if ( $group_id ) {
 						++$created_count;
@@ -175,17 +173,16 @@ class Handlers extends BaseManager {
 				$sanitized_order = array_values( $position_to_group );
 
 			} else {
-				// Fallback to the original method if no position data
+				// No position data or no newly created groups: keep the submitted order
 				foreach ( $original_order as $group_id ) {
 					$sanitized_id = sanitize_key( $group_id );
 					if ( ! empty( $sanitized_id ) ) {
 						// If this is a temporary ID, replace it with the real ID (if it was created)
 						if ( strpos( $sanitized_id, 'temp_' ) === 0 ) {
-							// This is a temporary ID
 							if ( isset( $temp_id_to_real_id[ $sanitized_id ] ) ) {
 								$sanitized_order[] = $temp_id_to_real_id[ $sanitized_id ];
 							}
-							// If temp ID not in mapping, skip it (group wasn't created due to validation error)
+							// If temp ID not in mapping, skip it (its group wasn't created)
 						} else {
 							// This is an existing group ID
 							$sanitized_order[] = $sanitized_id;
@@ -218,7 +215,6 @@ class Handlers extends BaseManager {
 
 		// Handle title updates
 		if ( isset( $_POST['group_titles'] ) && is_array( $_POST['group_titles'] ) && ! empty( $_POST['group_titles'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			// Unslash immediately when assigning
 			$title_updates_raw = isset( $_POST['group_titles'] ) ? wp_unslash( $_POST['group_titles'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$title_updates     = array();
 
@@ -278,7 +274,6 @@ class Handlers extends BaseManager {
 
 		// Handle description updates
 		if ( isset( $_POST['group_descriptions'] ) && is_array( $_POST['group_descriptions'] ) && ! empty( $_POST['group_descriptions'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			// Unslash immediately when assigning
 			$description_updates_raw = isset( $_POST['group_descriptions'] ) ? wp_unslash( $_POST['group_descriptions'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$description_updates     = array();
 
@@ -298,7 +293,7 @@ class Handlers extends BaseManager {
 					continue;
 				}
 
-				// Only update if the group exists in custom groups
+				// Registered groups live in code and can't be edited
 				if ( isset( $custom_groups[ $group_id ] ) && ! Data::is_registered_group( $group_id ) ) {
 					$custom_groups[ $group_id ]['description'] = $new_description;
 					$updated_groups                            = true;
@@ -312,7 +307,6 @@ class Handlers extends BaseManager {
 
 		// Handle group deletions
 		if ( isset( $_POST['delete_groups'] ) && is_array( $_POST['delete_groups'] ) && ! empty( $_POST['delete_groups'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			// Unslash immediately when assigning
 			$groups_to_delete_raw = isset( $_POST['delete_groups'] ) ? wp_unslash( $_POST['delete_groups'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$groups_to_delete     = array();
 
@@ -326,7 +320,6 @@ class Handlers extends BaseManager {
 			$deleted_count = 0;
 
 			foreach ( $groups_to_delete as $group_id ) {
-				// Only delete if the group exists in custom groups
 				if ( isset( $custom_groups[ $group_id ] ) ) {
 					if ( $this->managers->data->delete_group( $group_id ) ) {
 						++$deleted_count;
@@ -357,7 +350,7 @@ class Handlers extends BaseManager {
 
 		// Final success/failure message
 		if ( $changes_saved ) {
-			// Check if we already have a success notice from deletions
+			// Skip the generic message if creations or deletions already reported success
 			if ( ! $this->managers->notices->has_notices( 'success' ) ) {
 				$this->managers->notices->add_notice( esc_html__( 'Changes saved successfully.', 'fluid-design-system-for-elementor' ), 'success' );
 			}

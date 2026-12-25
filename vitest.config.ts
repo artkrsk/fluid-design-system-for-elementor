@@ -10,7 +10,7 @@ export default defineConfig({
   ...shared,
   test: {
     ...shared.test,
-    // These suites drive real DOM/jQuery control views, not just pure helpers.
+    // Several suites build and query real DOM elements, not just pure helpers.
     environment: 'jsdom',
     globals: true,
     include: ['tests/ts/**/*.test.ts'],

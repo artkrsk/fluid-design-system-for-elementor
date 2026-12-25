@@ -56,7 +56,7 @@ describe('cssRules utilities', () => {
       const cssText = ':root { --var: clamp(16px, calc(1rem + 2vw), 24px); }'
       const rules = parseRulesFromText(cssText)
 
-      // Split by } will create multiple parts
+      // The value nests parentheses, not braces, so splitting on } leaves one rule
       expect(rules.length).toBeGreaterThanOrEqual(1)
     })
 
@@ -142,7 +142,7 @@ describe('cssRules utilities', () => {
     })
 
     it('filters partial variable name matches', () => {
-      // Note: This tests actual behavior - partial matches ARE filtered
+      // Matching is a plain substring test, so a prefix of a variable name matches too
       const rules = [':root { --arts-fluid-preset-1: 10px;', ':root { --other: 20px;']
       const filtered = filterRulesByVariable(rules, '--arts-fluid')
 

@@ -54,7 +54,7 @@ export async function handleUpdatePreset(
   const controlId = response.control_id ?? groupId
 
   // The preset is persisted from here on: a UI-sync failure must not surface
-  // as a failed update, so the cache is invalidated and refetched instead.
+  // as a failed update, so the cache is invalidated for the next read to refetch.
   try {
     // Mirror the edited fields onto the editor's Kit model row so a Site
     // Settings save doesn't overwrite them with the pre-edit snapshot.
@@ -100,7 +100,7 @@ export async function handleCreatePreset(
 
   // The preset is persisted from here on: a UI-sync failure must not reject the
   // dialog as a failed save — a retry would duplicate the preset. Invalidate so
-  // the next dropdown open refetches the truth instead.
+  // the next read refetches the truth instead.
   try {
     const clampFormula = generateClampFormula(
       minParsed.size,

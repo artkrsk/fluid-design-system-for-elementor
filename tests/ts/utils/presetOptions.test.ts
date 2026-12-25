@@ -12,7 +12,6 @@ import {
 } from '@ts/utils/presetOptions'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-// Mock getInheritedPresetSync to control its behavior in tests
 vi.mock('@ts/utils/presetLookup', () => ({
   getInheritedPresetSync: vi.fn().mockReturnValue(null),
   isFluidPreset: (preset: any) => 'min_size' in preset && 'max_size' in preset
@@ -377,7 +376,6 @@ describe('presetOptions utilities', () => {
         inheritedVia: null
       }
 
-      // Pass undefined-like empty name
       handleInheritOption(option, '', inheritanceData, '')
 
       expect(option.getAttribute('data-inherited-title')).toBe('')

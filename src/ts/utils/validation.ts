@@ -2,7 +2,6 @@ import { CUSTOM_FLUID_VALUE, STYLES, VALUE_WITH_UNIT_PATTERN } from '../constant
 import type { TParsedValue, TValidationResult } from '../types'
 import { isInlineClampValue } from './clamp'
 
-/** Check if control value object is empty */
 export function isEmptyControlValue(value: Record<string, any> | null | undefined): boolean {
   return !value || Object.keys(value).length === 0
 }
@@ -25,7 +24,6 @@ export function isConcreteFluidValue(value: string | null | undefined): boolean 
 
 /** Input validation utilities for fluid design system */
 export class ValidationService {
-  /** Checks if both parsed values are zero */
   static isBothValuesZero(minParsed: TParsedValue, maxParsed: TParsedValue): boolean {
     return parseFloat(minParsed.size) === 0 && parseFloat(maxParsed.size) === 0
   }

@@ -13,9 +13,10 @@ const PLUGIN_PATH = '/var/www/html/wp-content/plugins/fluid-design-system-for-el
 
 /**
  * Resets seeded presets, groups, breakpoints and the test page to the exact
- * global-setup baseline. Mutating specs call this in beforeAll so their
- * writes cannot leak into sibling specs or later runs; a Playwright retry
- * restarts the worker and re-runs beforeAll, wiping a failed attempt's state.
+ * global-setup baseline. Mutating specs call this in beforeAll to start clean,
+ * in afterAll so their writes don't reach later specs, or both. A Playwright
+ * retry restarts the worker and re-runs beforeAll, wiping a failed attempt's
+ * state.
  *
  * Costs one wp-env CLI round-trip (a few seconds) — call it per spec file,
  * not per test.

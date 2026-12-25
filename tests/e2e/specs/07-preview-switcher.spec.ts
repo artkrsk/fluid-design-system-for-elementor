@@ -6,9 +6,10 @@
  * mode, so the editable min/max stay in place. Targets the seeded spacer (a
  * fluid slider rendered directly in the panel — no popover needed).
  *
- * The preview wrapper has a CSS width transition and its rendered width can be
- * clamped by the editor viewport, so anchor assertions check the width CSS var
- * the switcher sets (deterministic) rather than the rendered pixel width.
+ * The editor viewport can clamp the preview's rendered width, so exact anchor
+ * values are asserted on the width CSS var the switcher sets. Rendered pixels
+ * are checked only as far as clamping allows: Min (360) exactly, Max wider than
+ * Min, Reset back to the initial width.
  */
 
 import type { Page } from '@playwright/test'

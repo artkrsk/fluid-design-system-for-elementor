@@ -4,7 +4,7 @@ import dataManager from '../managers/DataManager'
 
 const commandSystem = window.$e!
 
-/** Invalidates preset cache when Kit saves */
+/** Invalidates preset cache on a published Kit save */
 export class HookOnKitSettingsSave extends commandSystem.modules.hookUI.After {
   getCommand(): string {
     return COMMANDS.DOCUMENT.SAVE

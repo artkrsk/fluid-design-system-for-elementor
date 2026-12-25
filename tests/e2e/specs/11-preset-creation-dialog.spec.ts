@@ -4,8 +4,7 @@
  * pencil on dropdown options.
  *
  * Scope is the UI path only — the programmatic create/save/reload roundtrip
- * is spec 08's job. The closing model assertions cover the #40 fix
- * (insertPresetRow/updatePresetRow mirroring) end-to-end through the dialog.
+ * is spec 08's job.
  */
 
 import { expect, resetTestState, TEST_ELEMENT_IDS, test } from '../fixtures'

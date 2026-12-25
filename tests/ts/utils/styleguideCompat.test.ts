@@ -122,7 +122,6 @@ describe('applyStyleguideCompat', () => {
 
     applyStyleguideCompat()
 
-    // insertRule should now be patched
     expect(mockProto.insertRule).not.toBe(originalInsertRule)
 
     // Call the patched insertRule with a leaked "fluid" rule

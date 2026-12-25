@@ -10,6 +10,6 @@ export interface IInheritanceData {
   inheritedFrom: string | null
   /** Display-friendly device name */
   inheritedDevice: string | null
-  /** Intermediate device in inheritance chain */
+  /** Direct parent device, set only when the value comes from further up the chain */
   inheritedVia: string | null
 }

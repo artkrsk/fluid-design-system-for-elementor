@@ -154,7 +154,7 @@
 	}
 }
 
-/* Apply animations when status changes */
+/* Fade in when the area leaves .hidden; a switch between visible status types does not replay it */
 .fluid-status-area:not(.hidden) {
 	animation: statusFadeIn 0.3s ease-out;
 }
@@ -258,7 +258,7 @@
 	}
 }
 
-/* High contrast mode support */
+/* Meant for high contrast mode, but `high` is not a prefers-contrast value: this block never matches */
 @media (prefers-contrast: high) {
 	.fluid-status-area {
 		border-width: 2px;

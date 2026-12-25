@@ -189,7 +189,7 @@ export const BaseControlView: Record<string, unknown> = {
     previewSizeManager.applyAnchor(anchor, anchor === 'min' ? min : max, this.previewSwitcherEl)
   },
 
-  /** Picks the fluid selector that carries a concrete value (preset or custom) */
+  /** Picks the first fluid selector with a value (0px, preset or custom), else the first one */
   getActiveFluidSelect(this: any): HTMLSelectElement | null {
     for (const selectEl of this.ui.selectControls || []) {
       if (selectEl.value && selectEl.value !== '') {
@@ -200,7 +200,7 @@ export const BaseControlView: Record<string, unknown> = {
     return this.ui.selectControls?.[0] ?? null
   },
 
-  /** Shows the switcher only when a concrete fluid value (preset/custom) is set */
+  /** Shows the switcher only when a concrete fluid value (0px, preset or custom) is set */
   updatePreviewSwitcherVisibility(this: any): void {
     if (!this.previewSwitcherEl) {
       return
@@ -680,7 +680,6 @@ export const BaseControlView: Record<string, unknown> = {
     )
   },
 
-  /** Refreshes all preset dropdowns in the control */
   async refreshPresetDropdowns(this: any): Promise<void> {
     await PresetDropdownManager.refreshDropdowns(this.ui.selectControls, this.el)
   },

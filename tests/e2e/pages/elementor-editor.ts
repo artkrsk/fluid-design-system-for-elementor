@@ -11,13 +11,10 @@ export class ElementorEditorPage {
 
   /** Wait for Elementor editor to fully load */
   async waitForEditor() {
-    // Wait for editor to be active
     await this.page.waitForSelector('.elementor-editor-active', {
       timeout: 60000
     })
-    // Wait for panel to load
     await this.page.waitForSelector('#elementor-panel', { timeout: 30000 })
-    // Wait for preview frame
     await this.previewFrame.locator('body').waitFor({ timeout: 30000 })
     // Wait for attach-preview to finish: document-switching commands (e.g.
     // panel/global/open) dereference documents.getCurrent().$element via
@@ -56,7 +53,6 @@ export class ElementorEditorPage {
   async selectWidget(selector: string = '.elementor-widget') {
     const widget = this.previewFrame.locator(selector).first()
 
-    // First click to show the edit overlay
     await widget.click()
 
     // Click the edit button in the overlay (pen/pencil icon); fall back to
@@ -73,7 +69,6 @@ export class ElementorEditorPage {
     await this.page.waitForSelector('#elementor-panel-page-editor', {
       timeout: 15000
     })
-    // Wait for controls to render
     await this.page.waitForSelector('#elementor-controls .elementor-control', {
       timeout: 10000
     })
@@ -129,7 +124,6 @@ export class ElementorEditorPage {
       .locator(`.select2-results__option[role="treeitem"]:has-text("${presetName}")`)
       .click()
 
-    // Wait for the dropdown to close and the selection to render
     await this.page.locator('.select2-results').waitFor({ state: 'hidden', timeout: 5000 })
     await expect(control.locator('.select2-selection__rendered')).toContainText(presetName)
   }

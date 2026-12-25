@@ -51,7 +51,7 @@ class Page extends BaseManager {
 			return;
 		}
 
-		// Handle POST actions first
+		// Before rendering, so the tab shows the result of the submitted action.
 		$this->managers->admin_tabs_groups_handlers->handle_group_actions();
 
 		// Get current tab (GET parameter for navigation - no nonce needed)

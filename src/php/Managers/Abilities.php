@@ -115,7 +115,7 @@ class Abilities extends BaseManager {
 	 *
 	 * @param string $ability_name Ability that was executed.
 	 * @param mixed  $input        Input passed to the ability.
-	 * @param mixed  $result       Return value or WP_Error.
+	 * @param mixed  $result       Return value of the ability.
 	 */
 	public function log_execution( string $ability_name, $input, $result ): void {
 		if ( strpos( $ability_name, 'fluid/' ) !== 0 ) {
@@ -856,7 +856,6 @@ class Abilities extends BaseManager {
 				KitRepeaterService::update_item( $kit, $control_id, $preset_id, $updated_fields );
 			}
 
-			// Move if new group provided
 			if ( $new_group_id !== null ) {
 				$new_control_id = $this->resolve_control_id( $new_group_id );
 				if ( is_wp_error( $new_control_id ) ) {
@@ -1024,7 +1023,7 @@ class Abilities extends BaseManager {
 	// Permission Callbacks
 	// =========================================================================
 
-	/** Read access: matches existing AJAX handler pattern. */
+	/** Read access: same capability as the editor AJAX reads. */
 	public function can_read(): bool {
 		return current_user_can( 'edit_posts' );
 	}
@@ -1051,18 +1050,16 @@ class Abilities extends BaseManager {
 	 * @return string|WP_Error
 	 */
 	private function resolve_control_id( string $group_id ) {
-		// Already a valid control_id?
 		if ( ControlRegistry::is_valid_control_id( $group_id ) ) {
 			return $group_id;
 		}
 
-		// Try as a group_id via ControlRegistry
 		$control_id = ControlRegistry::get_kit_control_id( $group_id );
 		if ( $control_id !== false ) {
 			return $control_id;
 		}
 
-		// Try generating from group_id
+		// Reached by the short names "spacing"/"typography" and by groups with no Kit key yet.
 		$generated = ControlRegistry::generate_control_id( $group_id );
 		if ( ControlRegistry::is_valid_control_id( $generated ) ) {
 			return $generated;

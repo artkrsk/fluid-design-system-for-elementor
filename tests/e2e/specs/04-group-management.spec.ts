@@ -1,8 +1,8 @@
 /**
  * Group Management Tests
  *
- * Tests the WordPress admin panel for creating and managing custom groups,
- * then verifies those groups sync correctly to Elementor Site Settings.
+ * Checks that the built-in and seeded custom groups are listed in the plugin's
+ * admin table, and that a custom group renders in Elementor Site Settings.
  */
 
 import { expect, test, waitForWpAdmin } from '../fixtures'
@@ -14,11 +14,9 @@ test.describe('Group Management Admin Panel', () => {
     await page.goto(ADMIN_PAGE_URL)
     await waitForWpAdmin(page, '#fluid-main-groups-table')
 
-    // Verify Typography Presets group exists
     const typographyRow = page.locator('tr').filter({ hasText: 'Typography Presets' })
     await expect(typographyRow).toBeVisible()
 
-    // Verify Spacing Presets group exists
     const spacingRow = page.locator('tr').filter({ hasText: 'Spacing Presets' })
     await expect(spacingRow).toBeVisible()
   })
@@ -27,7 +25,6 @@ test.describe('Group Management Admin Panel', () => {
     await page.goto(ADMIN_PAGE_URL)
     await waitForWpAdmin(page, '#fluid-main-groups-table')
 
-    // Wait for table body to have rows
     await page.waitForSelector('#fluid-groups-tbody tr', { timeout: 10000 })
 
     // Verify our E2E Test Group created in setup-presets.php appears

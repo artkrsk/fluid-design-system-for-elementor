@@ -25,7 +25,7 @@ import {
 
 const TEST_PAGE_URL = `/${TEST_PAGE_SLUG}/`
 
-/** Tolerance for computed value assertions (in pixels) */
+/** toBeCloseTo() numDigits, not a pixel tolerance: 1 requires a difference under 0.05px */
 const VALUE_TOLERANCE = 1
 
 test.describe('Fluid Typography Font Size', () => {
@@ -69,7 +69,6 @@ test.describe('Fluid Typography Font Size', () => {
     const heading = page.locator(getHeadingTitleSelector(TEST_ELEMENT_IDS.headingXl))
     const fontSize = await heading.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
 
-    // Calculate expected value dynamically
     const expected = calculateExpectedValue(24, 64, 768)
     expect(fontSize).toBeCloseTo(expected, VALUE_TOLERANCE)
   })
@@ -83,7 +82,6 @@ test.describe('Fluid Typography Font Size', () => {
       )
     })
 
-    // CSS variable should contain clamp() formula
     expect(cssVarValue.trim()).toMatch(/clamp\(/)
   })
 })
@@ -147,7 +145,6 @@ test.describe('Viewport Transition', () => {
       results.push({ width, fontSize, expected })
     }
 
-    // Verify values are monotonically increasing
     for (let i = 1; i < results.length; i++) {
       // Loop bounds guarantee both entries exist.
       const current = results[i]!
@@ -163,19 +160,15 @@ test.describe('Multiple Fluid Elements', () => {
     await page.goto(TEST_PAGE_URL)
     await page.waitForLoadState('load')
 
-    // Check heading
     const heading = page.locator(getHeadingTitleSelector(TEST_ELEMENT_IDS.headingXl))
     await expect(heading).toBeVisible()
 
-    // Check spacer
     const spacer = page.locator(getSpacerSelector(TEST_ELEMENT_IDS.spacerStandard))
     await expect(spacer).toBeVisible()
 
-    // Check container
     const container = page.locator(getContainerSelector(TEST_ELEMENT_IDS.containerGap))
     await expect(container).toBeVisible()
 
-    // Verify CSS variables are present in document
     const cssVars = await page.evaluate(() => {
       const style = getComputedStyle(document.documentElement)
       return {
@@ -315,7 +308,10 @@ interface IUnitCase {
   max: TStoredSize
 }
 
-/** Probe geometry: em in font-size resolves against the stage, other em/% against the case element */
+/**
+ * Probe geometry as resolveStoredSize() expects it: font-size em/% use the stage font size,
+ * other em and line-height % the case font size, other % the stage width
+ */
 const MATRIX = {
   STAGE_ID: 'e2e-unit-matrix',
   STAGE_WIDTH: 1000,
@@ -325,7 +321,7 @@ const MATRIX = {
   VIEWPORTS: [300, 360, 768, 1140, 1920, 2400]
 } as const
 
-/** Every px/rem/em/%/vw/vh pair both ways, plus edge values across typographic properties */
+/** Every px/rem/em/%/vw/vh pair both ways, plus edge values for type and box properties */
 function buildUnitCases(): IUnitCase[] {
   const ends: Record<string, [number, number]> = {
     px: [20, 120],

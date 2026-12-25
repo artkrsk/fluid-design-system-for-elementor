@@ -45,8 +45,8 @@ class GroupsDataTest extends WP_UnitTestCase {
 	/**
 	 * Filter groups come from FluidUnitModule, which is Elementor-gated, so
 	 * without Elementor loaded they must degrade to empty rather than fatal —
-	 * even when a filter is registered. (The populated path is covered by the
-	 * Elementor tier and by e2e.)
+	 * even when a filter is registered. (The populated path is covered by e2e,
+	 * in 05-developer-filters.)
 	 */
 	public function test_filter_groups_degrade_without_elementor(): void {
 		add_filter(

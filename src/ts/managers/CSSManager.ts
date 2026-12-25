@@ -41,7 +41,6 @@ class CSSManager {
     }
   }
 
-  /** Gets current CSS rules */
   getCurrentRules(): string[] {
     const styleEl = this.createOrGetStyleElement()
     if (!styleEl) {
@@ -51,7 +50,6 @@ class CSSManager {
     return parseRulesFromText(styleEl.textContent ?? '')
   }
 
-  /** Sets CSS rules */
   setRules(rules: string[]): void {
     const styleEl = this.createOrGetStyleElement()
     if (!styleEl) {
@@ -76,7 +74,7 @@ class CSSManager {
     return true
   }
 
-  /** Restores CSS variable by removing unset rules */
+  /** Restores CSS variable by dropping every override rule for it, preview values included */
   restoreCssVariable(id: string): boolean {
     const styleEl = this.createOrGetStyleElement()
     if (!styleEl) {
@@ -90,7 +88,6 @@ class CSSManager {
     return true
   }
 
-  /** Sets CSS variable with clamp formula */
   setCssVariable(id: string, clampFormula: string): boolean {
     const styleEl = this.createOrGetStyleElement()
     if (!styleEl) {

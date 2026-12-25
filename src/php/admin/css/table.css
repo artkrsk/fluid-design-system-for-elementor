@@ -40,7 +40,7 @@
 	border-left: none;
 }
 
-/* Make custom rows draggable from anywhere */
+/* Make sortable rows (built-in and custom) draggable from anywhere */
 #fluid-groups-sortable tbody tr.sortable-row {
 	cursor: move;
 }
@@ -242,7 +242,7 @@
 	}
 }
 
-/* Developer table styling - matches main table layout but without interactions */
+/* Developer table styling - matches main table layout but without row drag or hover styles */
 #fluid-developer-groups-table-list {
 	margin-top: 20px;
 	border: 1px solid #c3c4c7;
@@ -362,7 +362,7 @@
 	color: #2271b1;
 }
 
-/* Show edit icons when hovering */
+/* Edit icons on hover - never visible: ajax.css hides these :after with !important */
 .editable-add-title:hover:not(.editing):after,
 .editable-add-description:hover:not(.editing):after {
 	content: "\f464";
@@ -421,7 +421,7 @@
 	font-style: italic;
 }
 
-/* When description text is empty, show a click hint instead */
+/* Click hint for an empty description - not visible today: View.php renders this span with display: none */
 .editable-add-description:not(.editing) .add-description-text:empty:after {
 	content: "Click to add description...";
 	color: #999;
@@ -440,7 +440,6 @@
 	margin: -6px -8px;
 	/* Position to exactly match text position */
 	padding: 6px 8px;
-	/* Nice breathing space */
 	border: 1px solid #c3c4c7;
 	border-radius: 3px;
 	background: #fff;
@@ -560,7 +559,7 @@
 	transform: scale(1.05);
 }
 
-/* Disable all table interactions when adding a group */
+/* Dim rows after the add row. It renders last, so .table-editing-mode below is what actually blocks the table */
 .inline-add-row.editing~tr,
 .inline-add-row.editing+.inline-add-row.editing~* {
 	pointer-events: none !important;
@@ -578,7 +577,7 @@
 	opacity: 1 !important;
 }
 
-/* Specifically disable editable elements when adding a group */
+/* Editable controls in rows after the add row (none while it renders last) */
 .inline-add-row.editing~tr .editable-title,
 .inline-add-row.editing~tr .editable-description,
 .inline-add-row.editing~tr .fluid-delete-group,
@@ -604,7 +603,7 @@
 	border: none !important;
 }
 
-/* Visual indicators for group types */
+/* Green dot for built-in group names. Matches nothing today: View.php puts those names in .title-text, not <strong> */
 .group-builtin .column-name strong::before {
 	content: "";
 	display: inline-block;
@@ -615,8 +614,6 @@
 	margin-right: 6px;
 	vertical-align: middle;
 }
-
-/* Removed orange bullet for developer groups - keeping clean neutral appearance */
 
 /* Unsaved temporary groups styling */
 .temp-new-group {
@@ -687,7 +684,6 @@
 	padding: 15px 10px 15px 35px;
 	overflow: hidden;
 	display: none;
-	/* Hidden by default */
 }
 
 /* Preset list container */

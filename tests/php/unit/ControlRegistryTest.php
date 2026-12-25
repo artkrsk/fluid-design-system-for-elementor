@@ -4,7 +4,7 @@
  *
  * Pins the frozen control-ID contract shared with the JS layer
  * (isFluidPresetRepeater in utils/controls.ts): builtin IDs, the
- * fluid_custom_{group_id}_presets pattern, and the legacy fallback.
+ * fluid_custom_{group_id}_presets pattern, plus the PHP-only legacy fallback.
  *
  * @package Arts\FluidDesignSystem\Tests
  */

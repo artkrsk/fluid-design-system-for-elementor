@@ -15,7 +15,7 @@ import { DataManager } from '@ts/managers/DataManager'
 import { PresetAPIService } from '@ts/services/presetAPI'
 import { elementorAjaxRequest } from '@ts/utils'
 
-/** A promise plus the handles to settle it later */
+/** A promise plus the handle to resolve it later */
 function deferred<T>() {
   let resolve!: (value: T) => void
   const promise = new Promise<T>((r) => {

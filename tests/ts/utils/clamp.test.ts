@@ -176,7 +176,7 @@ describe('clamp utilities', () => {
 
     it('parses when calc base matches second value (inverted order)', () => {
       // Create formula where calc base is the second value in min()
-      // This triggers line 90 - the else branch
+      // This triggers the else branch
       const formula = 'clamp(min(24px, 16px), calc((16px) + ...), max(24px, 16px))'
       const parsed = parseClampFormula(formula)
 
@@ -186,7 +186,7 @@ describe('clamp utilities', () => {
     })
 
     it('uses fallback when no calc pattern matches', () => {
-      // clamp with min() but no calc() pattern - triggers line 95
+      // clamp with min() but no calc() pattern
       const formula = 'clamp(min(16px, 24px), 20px, max(16px, 24px))'
       const parsed = parseClampFormula(formula)
 

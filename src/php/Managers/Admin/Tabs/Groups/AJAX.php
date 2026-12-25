@@ -269,7 +269,8 @@ class AJAX extends BaseManager {
 		$main_groups   = GroupsData::get_main_groups();
 		$filter_groups = GroupsData::get_filter_groups();
 
-		// Count total presets across all groups (for summary)
+		// Stays 0 unless a custom_presets filter group sets 'preset_count': GroupsData doesn't (presets
+		// sit under 'value'). The admin JS never reads 'stats'.
 		$total_presets = 0;
 		foreach ( $main_groups as $group ) {
 			if ( isset( $group['preset_count'] ) && is_int( $group['preset_count'] ) ) {

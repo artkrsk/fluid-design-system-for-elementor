@@ -34,9 +34,10 @@ abstract class ElementorKitTestCase extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Under Internal Embedding, Kit::add_repeater_row() prints the Kit <style> outside a page
-	 * render (elementor/elementor#37468). Elementor prints each handle once per process, so its
-	 * guard is reset to keep the print from depending on which test enqueued the Kit CSS first.
+	 * Under Internal Embedding, Kit::add_repeater_row() in Elementor 4.3.0-4.3.5 prints the Kit
+	 * <style> outside a page render (elementor/elementor#37468). Elementor prints each handle once
+	 * per process, so its guard is reset to keep the print from depending on which test enqueued
+	 * the Kit CSS first.
 	 */
 	protected function use_internal_css_embedding(): void {
 		update_option( 'elementor_css_print_method', 'internal' );

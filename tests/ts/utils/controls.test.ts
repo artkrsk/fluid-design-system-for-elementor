@@ -146,7 +146,6 @@ describe('controls utilities', () => {
           }
         }
 
-        // Falls back to pattern matching
         expect(isFluidPresetRepeater('fluid_spacing_presets', mockContainer as any)).toBe(true)
         expect(isFluidPresetRepeater('other_control', mockContainer as any)).toBe(false)
       })
@@ -216,7 +215,8 @@ describe('controls utilities', () => {
       })
 
       it('returns false for fluid_custom_presets (empty group ID)', () => {
-        // Matches PHP regex /^fluid_custom_(.+)_presets$/ which requires non-empty group_id
+        // Mirrors PHP's /^fluid_custom_(.+)_presets$/, which needs a non-empty group_id.
+        // PHP's legacy fallback still accepts this ID (group "custom"); JS has none.
         expect(isFluidPresetRepeater('fluid_custom_presets', undefined)).toBe(false)
       })
 

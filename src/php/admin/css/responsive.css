@@ -33,7 +33,7 @@
 		font-weight: 600;
 	}
 
-	/* Show order number in mobile for developer groups */
+	/* Meant for developer groups, but data-order sits on the tr, not on .column-name, so only ". " prints */
 	#fluid-developer-groups-table-list .group-filter .column-name::before {
 		content: attr(data-order) ". ";
 		color: #f57c00;

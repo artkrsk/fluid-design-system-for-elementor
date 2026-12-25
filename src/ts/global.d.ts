@@ -3,7 +3,7 @@ import type { IArtsFluidDesignSystem, IArtsFluidDSStrings } from './interfaces'
 
 declare global {
   interface Window {
-    /** Elementor command system (available after elementor/init-components) */
+    /** Elementor command system (already set when this bundle runs; hook classes read it at module scope) */
     $e?: $e
     /** Elementor editor instance (available after elementor/init) */
     elementor?: ElementorEditor

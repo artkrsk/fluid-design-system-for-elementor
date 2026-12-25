@@ -123,7 +123,7 @@ export const EXPECTED_VALUES: Record<string, Record<number, number>> = {
     360: 24, // min value at min viewport
     1920: 64, // max value at max viewport
     1140: 44, // midpoint: 24 + (64-24) * 0.5 = 44
-    768: 34.3 // tablet: 24 + (64-24) * ((768-360)/(1920-360)) ≈ 34.3
+    768: 34.3 // tablet: 24 + (64-24) * ((768-360)/(1920-360)) ≈ 34.46
   },
   e2e_body_text: {
     360: 14,
@@ -162,7 +162,7 @@ export const EXPECTED_VALUES: Record<string, Record<number, number>> = {
   }
 }
 
-/** Type-safe accessor for expected values - throws if key missing */
+/** Expected value lookup - throws if the preset or viewport is missing */
 export function getExpectedValue(presetId: keyof typeof EXPECTED_VALUES, viewport: number): number {
   const preset = EXPECTED_VALUES[presetId]
   const value = preset?.[viewport]

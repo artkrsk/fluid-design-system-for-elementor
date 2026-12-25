@@ -1,7 +1,7 @@
-/** Base prefix for all plugin identifiers */
+/** Prefix for hook IDs, the $e component namespace and the preview style element ID */
 export const PREFIX = 'fluid-design-system-for-elementor' as const
 
-/** Elementor command paths for $e.run() */
+/** Elementor command paths the plugin hooks listen on */
 export const COMMANDS = {
   REPEATER: {
     INSERT: 'document/repeater/insert',

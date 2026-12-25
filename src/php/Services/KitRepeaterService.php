@@ -12,9 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Reads the Kit repeater meta directly, but never writes it directly: saves go through
- * Elementor's `page` settings manager and are mirrored into the autosave document, so the
- * open editor stays in sync.
+ * Reads the Kit repeater meta directly, but never writes it directly: adds go through
+ * Kit::add_repeater_row(); updates, deletes and moves go through Elementor's `page` settings
+ * manager and are mirrored into the autosave document, so the open editor stays in sync.
  */
 class KitRepeaterService {
 

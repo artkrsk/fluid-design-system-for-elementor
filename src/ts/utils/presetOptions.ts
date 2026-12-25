@@ -5,7 +5,7 @@ import { createElement } from './dom'
 import { ValueFormatter } from './formatters'
 import { getInheritedPresetSync } from './presetLookup'
 
-/** Sets multiple attributes on an element */
+/** Sets multiple attributes on an element; null and undefined are skipped, not stringified */
 function setElementAttributes(
   element: HTMLElement,
   attributes: Record<string, string | boolean | undefined | null>

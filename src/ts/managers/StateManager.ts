@@ -7,10 +7,10 @@ export class StateManager {
   private removedItems = new Map<string, boolean>()
   private recentRemovals = new Map<string, number>()
   /**
-   * Reorder-vs-delete disambiguation window, in ms. HookOnRepeaterRemove timestamps every removed
-   * id; HookOnRepeaterAdd treats a re-insert of that id inside this window as a reorder and
-   * restores its CSS variable instead of leaving it unset. Nothing else distinguishes the two at
-   * the hook level, so this value is load-bearing - don't retune it casually.
+   * Age, in ms, past which cleanupRecentRemovals() forgets a removal. HookOnRepeaterRemove
+   * timestamps every removed id; HookOnRepeaterAdd treats a re-insert of a still-remembered id as
+   * a reorder and restores its CSS variable. The age isn't checked at re-insert time: pruning only
+   * runs on an insert that matched neither restore branch.
    */
   private REORDER_DETECTION_WINDOW = 200
 

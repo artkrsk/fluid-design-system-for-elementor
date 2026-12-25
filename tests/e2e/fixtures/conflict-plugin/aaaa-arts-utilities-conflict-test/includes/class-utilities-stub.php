@@ -7,7 +7,7 @@
  *
  * Methods included: Only those that existed before TypeGuards was added.
  * Methods MISSING: get_string_value(), get_int_value(), get_float_value(), get_bool_value(),
- *                  get_array_value(), get_object_value(), parse_template_args()
+ *                  get_array_value(), get_object_value(), parse_template_args(), get_post_id()
  *
  * @package Arts\Utilities
  * @since 1.0.0 (simulated old version)
@@ -22,8 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * OLD VERSION of Utilities class - missing TypeGuards trait.
  *
- * When Fluid Design System tries to call Utilities::get_string_value(),
- * it will trigger a fatal error because this method doesn't exist.
+ * Code that resolves this class and calls get_string_value() fatals. Fluid Design System
+ * imports its Strauss-prefixed ArtsFluidDS\ copy instead, and the namespace-conflict spec
+ * guards that.
  */
 class Utilities {
 

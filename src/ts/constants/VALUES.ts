@@ -27,6 +27,6 @@ export const UI_TIMING = {
 
 /** Select2 dropdown configuration constants */
 export const SELECT2_CONFIG = {
-  /** When set to -1, hides the search box in dropdown */
+  /** `minimumResultsForSearch` value that hides the dropdown search box */
   HIDE_SEARCH_BOX: -1
 } as const

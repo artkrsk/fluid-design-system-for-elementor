@@ -26,7 +26,7 @@
     }
 
     $tbody.sortable({
-      items: 'tr.sortable-row:not(.marked-for-deletion)', // Exclude marked rows from sorting
+      items: 'tr.sortable-row:not(.marked-for-deletion)',
       axis: 'y',
       cursor: 'move',
       placeholder: 'ui-sortable-placeholder',
@@ -55,7 +55,7 @@
         updateOrderNumbers()
       },
       update: function (event, ui) {
-        // Update hidden inputs with new order and update order numbers
+        // Refresh order numbers; the group_order[] inputs already moved with their rows
         updateGroupOrder()
         updateOrderNumbers()
 
@@ -77,7 +77,7 @@
           }
         })
 
-        // Immediate AJAX request to save new order
+        // Save the new order right away; no request is sent while unsaved temp groups are listed
         if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.ajax) {
           window.FluidDesignSystemAdmin.ajax.reorderGroups(
             groupOrder,
@@ -87,19 +87,20 @@
             },
             // Error callback
             function (errorData) {
-              // Error feedback handled by ajax-manager.js
+              // ajax-manager.js only reports transport errors here: passing this callback
+              // suppresses its notice for a success:false reply
             }
           )
         }
       }
     })
 
-    // Make the table rows look sortable
+    // Block text selection inside the table body
     $tbody.disableSelection()
   }
 
   /**
-   * Update group order numbers and hidden inputs
+   * Renumber the visible order column, skipping rows marked for deletion
    */
   function updateOrderNumbers() {
     $('#fluid-groups-tbody tr.sortable-row:not(.marked-for-deletion)').each(function (index) {
@@ -112,7 +113,7 @@
   }
 
   /**
-   * Update group order in hidden inputs for saving
+   * No-op: the saved group order needs no syncing
    */
   function updateGroupOrder() {
     // The group order is maintained by the order of group_order[] inputs

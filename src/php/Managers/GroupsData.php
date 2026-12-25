@@ -4,7 +4,7 @@
  *
  * Group types:
  * - builtin: Spacing/Typography (from ControlRegistry)
- * - custom: User-created via admin UI (from Data manager)
+ * - custom: User-created (stored) or registered in code (from Data manager)
  * - filter: Developer-added via arts/fluid_design_system/custom_presets filter
  *
  * @package Arts\FluidDesignSystem
@@ -83,7 +83,7 @@ class GroupsData extends BaseManager {
 			}
 		}
 
-		// Append any groups not in saved order (data integrity fallback)
+		// Groups missing from the saved order (e.g. created or registered since it was saved) go last
 		foreach ( $all_available_groups as $group ) {
 			/** @var array<string, mixed> $group_item */
 			$group_item       = $group;
@@ -170,7 +170,7 @@ class GroupsData extends BaseManager {
 
 		// The default-option names come from FluidUnitModule (Elementor-gated);
 		// skip them when Elementor is absent. The builtin control mappings below
-		// are pure and always available.
+		// don't depend on Elementor and are always available.
 		if ( Utilities::is_elementor_plugin_active() ) {
 			$default_options = FluidUnitModule::get_default_preset_options();
 			foreach ( $default_options as $option ) {
