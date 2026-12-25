@@ -15,7 +15,6 @@
    * @return {string} Sanitized HTML safe for insertion
    */
   function sanitizeHTML(htmlContent) {
-    // Return empty string for null/undefined input
     if (!htmlContent) {
       return ''
     }
@@ -113,14 +112,14 @@
         'method',
         'action',
         'enctype',
-        // For dashicons and eicons
+        // Label and focus attributes
         'for',
         'tabindex'
       ],
       ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto|tel|sms):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
-      ADD_TAGS: ['i'], // For dashicons like <i class="eicon-elementor-square">
+      ADD_TAGS: ['i'], // For eicons like <i class="eicon-elementor-square">
       ADD_ATTR: ['target', 'rel'], // For links that open in new window
-      ALLOW_DATA_ATTR: true, // Critical for your data attributes
+      ALLOW_DATA_ATTR: true, // The table scripts key off data-group-id / data-preset-id
       ALLOW_ARIA_ATTR: true, // For accessibility
       KEEP_CONTENT: true, // Preserve text content even if tag is removed
       // Not a DOMPurify option (see the bundled purify.min.js); 'style' is what
@@ -128,7 +127,6 @@
       ALLOW_STYLE_ATTR: true
     }
 
-    // Use DOMPurify to sanitize
     return DOMPurify.sanitize(htmlContent, config)
   }
 
@@ -159,7 +157,7 @@
       window.FluidDesignSystemAdmin.statusNotices.showLoading(loadingMessage)
     }
 
-    // Mark as AJAX operation to prevent pulse animation
+    // Stops the Save button pulse, change tracking and a second Save while the request runs
     $('body').addClass('ajax-operation-pending')
 
     $.ajax({
@@ -183,7 +181,6 @@
             successCallback(response)
           }
 
-          // Show success status unless specifically suppressed
           if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.statusNotices) {
             const message = response.message || fluidDesignSystemAdmin.strings.operationSuccess
             window.FluidDesignSystemAdmin.statusNotices.showSuccess(message)
@@ -192,7 +189,6 @@
           if (typeof errorCallback === 'function') {
             errorCallback(response)
           } else {
-            // Show error status
             if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.statusNotices) {
               const message = response.message || fluidDesignSystemAdmin.strings.operationError
               window.FluidDesignSystemAdmin.statusNotices.showError(message)
@@ -200,7 +196,7 @@
           }
         }
 
-        // Auto-hide status after 5 seconds
+        // Auto-hide after 5s: cuts short the 8s statusNotices gives errors, and hides any newer message too
         setTimeout(hideStatus, 5000)
       },
       error: function (xhr, status, error) {
@@ -213,7 +209,6 @@
           })
         }
 
-        // Show error status
         if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.statusNotices) {
           const message = fluidDesignSystemAdmin.strings.ajaxError || `Request failed: ${error}`
           window.FluidDesignSystemAdmin.statusNotices.showError(message)
@@ -285,7 +280,6 @@
     if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.statusNotices) {
       return window.FluidDesignSystemAdmin.statusNotices.showStatus(type, message, options)
     }
-    // Fallback for backwards compatibility
     console.warn(fluidDesignSystemAdmin.strings.statusModuleNotLoaded)
   }
 
@@ -327,19 +321,18 @@
    * Update both main and filter tables with fresh data from server
    */
   function updateTablesData(data) {
-    // Update main groups table preset counts
     if (data.main_groups && Array.isArray(data.main_groups)) {
       updateTablePresetCounts('#fluid-main-groups-table', data.main_groups)
     }
 
-    // Update filter groups table preset counts
     if (data.filter_groups && Array.isArray(data.filter_groups)) {
       updateTablePresetCounts('#fluid-developer-groups-table', data.filter_groups)
     }
   }
 
   /**
-   * Update preset counts in a specific table
+   * Update preset counts in a specific table. No rendered markup has .preset-count (the visible
+   * cell is .column-presets), so only data-preset-count changes
    */
   function updateTablePresetCounts(tableSelector, groups) {
     const $table = $(tableSelector)
@@ -374,7 +367,6 @@
           $tbody.sortable('destroy')
         }
 
-        // Replace the entire table with fresh HTML
         const $newTable = $(sanitizeHTML(data.main_table_html))
         $currentTable.replaceWith($newTable)
 
@@ -394,7 +386,6 @@
         // Show the developer section and update content
         $developerSection.show()
         if ($currentTable.length > 0) {
-          // Replace the entire table with fresh HTML
           const $newTable = $(sanitizeHTML(data.developer_table_html))
           $currentTable.replaceWith($newTable)
         }
@@ -404,7 +395,7 @@
       }
     }
 
-    // Clear any temporary group data from hidden inputs (they're now real groups)
+    // The save has applied pending creates and deletes, so drop their hidden inputs
     $('#fluid-groups-form').find('input[name^="new_groups"]').remove()
     $('#fluid-groups-form').find('input[name="temp_group_mapping"]').remove()
     $('#fluid-groups-form').find('input[name="temp_group_positions"]').remove()
@@ -433,14 +424,13 @@
       window.FluidDesignSystemAdmin.base.updateFormDataFromTempGroups()
     }
 
-    // Trigger form change to highlight save button
+    // Meant to highlight the save button, but base.js matches only fields inside the form, not the form itself
     $('#fluid-groups-form').trigger('change')
 
     // Remove ajax-operation-pending class since this was a client-side operation
     $('body').removeClass('ajax-operation-pending')
 
     // No success feedback for temporary operations - they're just local changes
-    // Don't show notices for temporary group operations
 
     // Call success callback with simulated response
     if (typeof callback === 'function') {
@@ -452,7 +442,6 @@
    * Update temporary group order (client-side only)
    */
   function updateTemporaryGroupOrder(groupOrder, callback) {
-    // This is a temporary group operation - handle client-side only
     if (
       window.FluidDesignSystemAdmin &&
       window.FluidDesignSystemAdmin.base &&
@@ -461,7 +450,7 @@
       window.FluidDesignSystemAdmin.base.updateFormDataFromTempGroups()
     }
 
-    // Trigger form change to highlight save button - reordering requires saving
+    // Reordering requires saving; this trigger on the form itself does not reach base.js's field-only handler
     $('#fluid-groups-form').trigger('change')
 
     // Remove ajax-operation-pending class since this was a client-side operation

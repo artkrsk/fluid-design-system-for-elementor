@@ -51,7 +51,7 @@
       parseInt($input.css('border-left-width')) + parseInt($input.css('border-right-width'))
     const inputExtras = inputPadding + inputBorder
 
-    const minWidth = 120 // Minimum width in pixels (updated to match CSS)
+    const minWidth = 120 // Same floor as the CSS min-width
     const maxWidth = containerWidth * 0.95 // 95% of container width
     const extraSpace = 20 // Extra space for comfortable editing
 
@@ -124,8 +124,6 @@
         $inputElement.select()
       }
     }, 10)
-
-    // No need for editing help - it's intuitive with modern UI patterns
 
     // Handle events
     $inputElement
@@ -233,7 +231,7 @@
 
     // Validate title input - cannot be empty
     if (isTitle && rawValue === '') {
-      // Show error state (shake animation only)
+      // Show error state
       $element.addClass('validation-error')
       $input.focus().select()
 
@@ -257,9 +255,9 @@
     // Sanitize input to prevent XSS attacks
     const sanitizedValue = sanitizeInput(rawValue)
 
-    // Check if sanitization changed the input (potential XSS attempt)
+    // Reject rather than save a stripped value; an ordinary quote or & trips this too
     if (sanitizedValue !== rawValue) {
-      // Show error state (shake animation only)
+      // Show error state
       $element.addClass('validation-error')
       $input.focus().select()
 
@@ -280,7 +278,7 @@
         $element.removeClass('validation-error')
       }, 2000)
 
-      return // Don't save potentially malicious input
+      return // Don't save input with disallowed characters
     }
 
     // For titles, check for duplicates (excluding the current row)
@@ -298,7 +296,7 @@
         )
 
         if (isDuplicate) {
-          // Show error state (shake animation only)
+          // Show error state
           $element.addClass('validation-error')
           $input.focus().select()
 
@@ -444,7 +442,7 @@
               $element.removeClass('success-feedback')
             }, 1000)
           },
-          // Error callback
+          // Error callback. Never runs: ajax.updateDescription() takes no fourth argument
           function (errorData) {
             // Revert to original value on error
             $element.data('original-description', originalValue)
@@ -461,7 +459,7 @@
       }
     }
 
-    // Clear any duplicate highlights on successful save
+    // Validation passed: drop highlights left over from typing
     if (
       window.FluidDesignSystemAdmin &&
       window.FluidDesignSystemAdmin.base &&

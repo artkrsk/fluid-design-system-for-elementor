@@ -6,7 +6,7 @@ import { isFluidPresetRepeater } from '../utils/controls'
 
 const commandSystem = window.$e!
 
-/** Tracks added items for undo/redo CSS restoration */
+/** Restores a removed preset's CSS variable when it is re-inserted (undo or reorder) */
 export class HookOnRepeaterAdd extends commandSystem.modules.hookUI.After {
   getCommand(): string {
     return COMMANDS.REPEATER.INSERT
@@ -46,7 +46,7 @@ export class HookOnRepeaterAdd extends commandSystem.modules.hookUI.After {
       return
     }
 
-    // Clean up old entries to prevent memory leaks
+    // Stale removal timestamps only expire here; hasRecentRemoval() itself ignores their age
     stateManager.cleanupRecentRemovals()
   }
 }

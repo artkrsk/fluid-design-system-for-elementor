@@ -79,7 +79,7 @@
 	display: none;
 }
 
-/* Pulse animation for unsaved changes (only for destructive operations) */
+/* Pulse animation for unsaved changes */
 @keyframes pulse {
 	0% {
 		transform: scale(1);

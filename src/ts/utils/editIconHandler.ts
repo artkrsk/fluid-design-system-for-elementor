@@ -61,11 +61,9 @@ export class EditIconHandler {
 
   /** Handles select2:open event - attaches mousedown handler for currently selected items */
   private _handleOpen(): void {
-    // Small delay to ensure dropdown is fully rendered
     setTimeout(() => {
       const $dropdown = jQuery('.select2-dropdown')
 
-      // Create mousedown handler
       this.mousedownHandler = (e: JQuery.TriggeredEvent) => {
         e.stopPropagation()
         e.stopImmediatePropagation()
@@ -87,7 +85,6 @@ export class EditIconHandler {
         jQuery(this.selectEl).select2('close')
       }
 
-      // Attach handler
       $dropdown.on('mousedown.fluidEdit', '.e-fluid-preset-edit-icon', this.mousedownHandler)
     }, UI_TIMING.DROPDOWN_RENDER_DELAY)
   }

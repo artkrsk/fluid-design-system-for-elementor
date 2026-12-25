@@ -15,7 +15,7 @@ export const BaseDimensionsControlView: Record<string, unknown> = {
     )
   },
 
-  /** Elementor's saved-unlinked fill writes 0 into empty inputs, which would hide inherited values */
+  /** Keeps empty fluid sides blank so they don't hide inherited values */
   onReady(this: any): void {
     callSuper(this, 'onReady', arguments)
 
@@ -31,7 +31,7 @@ export const BaseDimensionsControlView: Record<string, unknown> = {
     })
   },
 
-  /** Fills empty sides with the inherited value instead of Elementor's 0, so unlinking keeps what the panel shows */
+  /** Fills empty sides with the inherited value, so unlinking keeps what the panel shows */
   fillEmptyDimensions(this: any): void {
     if (!this.isFluidUnit() || this.isLinkedDimensions()) {
       callSuper(this, 'fillEmptyDimensions', arguments)

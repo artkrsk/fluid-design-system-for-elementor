@@ -132,7 +132,7 @@
     let hasChanges = false
 
     // Monitor form changes that actually require "Save Changes"
-    // Exclude AJAX-handled inputs (inline editing inputs)
+    // Inline-edit inputs save over AJAX; add-row inputs only matter once they become a row
     // Use event delegation to handle dynamically added form elements
     $(document).on(
       'change input',
@@ -257,7 +257,7 @@
               window.FluidDesignSystemAdmin.statusNotices.showError(message)
             }
 
-            // Fall back to form submission on critical error
+            // Any failed save, rejected or unreachable, is retried as a regular form submission
             $form.off('submit.ajax').submit()
           }
         )
@@ -377,8 +377,6 @@
 
     // Trigger change to highlight save button
     $('#fluid-groups-form input[name="save_changes"]').trigger('change')
-
-    // No need for deletion help - the UI is clear with the visual feedback
   }
 
   /**
@@ -417,7 +415,6 @@
    * Note: All event listeners use delegation so they work with dynamically replaced content
    */
   function initInlineAddGroup() {
-    // Use event delegation for add group functionality to handle dynamic content
     // Click on the editable title or description to start adding
     $(document).on(
       'click',
@@ -499,7 +496,7 @@
       '#inline-add-row .add-title-input, #inline-add-row .add-description-input',
       function () {
         const $addRow = $('#inline-add-row')
-        // Use a timeout to allow for the possibility of focusing the other input
+        // activeElement has not moved to the other input yet while blur runs, so check on the next tick
         setTimeout(() => {
           // Check if focus has moved outside both inputs
           const $focusedElement = $(document.activeElement)
@@ -681,7 +678,7 @@
     const groupDescription = $descriptionInput.val().trim()
 
     if (!groupName) {
-      // Show visual error for empty name (shake animation only)
+      // Show visual error for empty name
       $titleElement.addClass('validation-error')
       $titleInput.focus().select()
 
@@ -706,7 +703,7 @@
     const sanitizedGroupName = sanitizeInput(groupName)
     const sanitizedGroupDescription = sanitizeInput(groupDescription)
 
-    // Check if sanitization changed the input (potential XSS attempt)
+    // Reject rather than save a stripped value; an ordinary quote or & trips this too
     if (sanitizedGroupName !== groupName || sanitizedGroupDescription !== groupDescription) {
       // Determine which field(s) have invalid characters
       const titleHasInvalidChars = sanitizedGroupName !== groupName
@@ -768,7 +765,7 @@
 
     // Check for duplicate name
     if (isGroupNameTaken(sanitizedGroupName)) {
-      // Show visual error (shake animation only)
+      // Show visual error
       $titleElement.addClass('validation-error')
       $titleInput.focus().select()
 
@@ -795,7 +792,7 @@
       return
     }
 
-    // Convert add row to regular row temporarily - use sanitized values
+    // Add a temporary row with the sanitized values; the group is only created on Save Changes
     convertAddRowToRegular($addRow, sanitizedGroupName, sanitizedGroupDescription)
 
     // Update form data from all temporary groups in the DOM
@@ -1015,7 +1012,6 @@
     }
 
     // Don't trigger change for temporary group deletion - they were never saved
-    // Only trigger if there are actual changes that need saving
   }
 
   /**

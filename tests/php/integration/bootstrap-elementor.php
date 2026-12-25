@@ -34,7 +34,7 @@ if ( ! $_tests_dir ) {
 }
 require $_tests_dir . '/includes/bootstrap.php';
 
-// Shared test-case classes are not test files, so PHPUnit's directory scan
-// never includes them; the dev-vendor autoloader maps host paths that don't
-// exist in the container. Require them directly, like Elementor's bootstrap does.
+// Shared test-case classes sit outside the directory PHPUnit scans for this
+// suite (integration/elementor), and the tests/php/tools autoloader has no
+// mapping for them. Require them directly, like Elementor's bootstrap does.
 require_once __DIR__ . '/ElementorKitTestCase.php';

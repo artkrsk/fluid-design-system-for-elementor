@@ -6,16 +6,13 @@ import lightbox from 'vitepress-plugin-lightbox'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-// Read package.json from project root
 const pkgPath = path.resolve(__dirname, '../../package.json')
 const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'))
 
 export default defineConfig({
-  // Site metadata from package.json
   title: 'Fluid Design System for Elementor',
   description: 'Create fluid typography & spacing presets natively in Elementor',
 
-  // Base path configuration (flexible for different deployments)
   base: process.env.DOCS_BASE_PATH || '/',
 
   // Output directory (avoid conflict with plugin build)
@@ -27,12 +24,9 @@ export default defineConfig({
   // Dead links fail the docs build
   ignoreDeadLinks: false,
 
-  // Theme configuration
   themeConfig: {
-    // Logo and branding
     siteTitle: 'Fluid Design System for Elementor',
 
-    // Navigation
     nav: [
       { text: 'Guide', link: '/guide' },
       { text: 'Developers', link: '/developers' },
@@ -51,7 +45,6 @@ export default defineConfig({
       }
     ],
 
-    // Social links
     socialLinks: [
       {
         icon: 'github',
@@ -66,21 +59,18 @@ export default defineConfig({
       }
     ],
 
-    // Footer
     footer: {
       message:
         'Released under GPL-3.0 License • <a href="https://buymeacoffee.com/artemsemkin" target="_blank">Buy Me a Coffee</a>',
       copyright: `Copyright © 2024-${new Date().getFullYear()} ${pkg.author}`
     },
 
-    // Edit link
     editLink: {
       pattern: 'https://github.com/artkrsk/fluid-design-system-for-elementor/edit/main/docs/:path',
       text: 'Edit this page on GitHub'
     }
   },
 
-  // Markdown configuration
   markdown: {
     lineNumbers: true,
     theme: {
@@ -92,7 +82,6 @@ export default defineConfig({
     }
   },
 
-  // Head meta tags
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#646cff' }],

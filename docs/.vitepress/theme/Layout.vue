@@ -7,31 +7,26 @@ import { nextTick, onMounted, ref, watch } from "vue";
 const { Layout } = DefaultTheme;
 const route = useRoute();
 
-// Video lightbox state
 const isVideoLightboxOpen = ref(false);
 const currentVideoSrc = ref("");
 
 const initZoom = () => {
-	// Initialize medium-zoom for all images with data-zoomable attribute
 	mediumZoom("[data-zoomable]", {
 		background: "var(--vp-c-bg)",
 	});
 };
 
 const initVideoLightbox = () => {
-	// Find all videos with data-lightbox attribute and add click handlers
 	const videos = document.querySelectorAll("video[data-lightbox]");
 	videos.forEach((video) => {
 		const videoEl = video as HTMLVideoElement;
 
-		// Add pointer cursor
 		videoEl.style.cursor = "pointer";
 
-		// Remove existing listener to avoid duplicates
+		// Cloning drops the click listener an earlier run attached, so re-runs don't stack handlers
 		const newVideo = videoEl.cloneNode(true) as HTMLVideoElement;
 		videoEl.parentNode?.replaceChild(newVideo, videoEl);
 
-		// Add click handler
 		newVideo.addEventListener("click", (e) => {
 			e.preventDefault();
 			currentVideoSrc.value = newVideo.src;
@@ -55,7 +50,6 @@ onMounted(() => {
 	initZoom();
 	initVideoLightbox();
 
-	// Handle escape key
 	document.addEventListener("keydown", (e) => {
 		if (e.key === "Escape" && isVideoLightboxOpen.value) {
 			closeLightbox();
@@ -77,7 +71,6 @@ watch(
 <template>
   <Layout />
 
-  <!-- Video Lightbox Modal -->
   <Transition name="lightbox-fade">
     <div
       v-if="isVideoLightboxOpen"

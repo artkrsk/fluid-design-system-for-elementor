@@ -15,14 +15,12 @@
 	--vp-c-brand-3: #535bf2;
 }
 
-/* Plugin name component styling */
 .plugin-name {
 	font-family: var(--vp-font-family-mono);
 	color: var(--vp-c-brand-1);
 	font-weight: 500;
 }
 
-/* Video player styling */
 .video-player {
 	margin: 2rem 0;
 }
@@ -44,7 +42,6 @@
 	margin-top: 0.5rem;
 }
 
-/* Screenshot gallery styling */
 .screenshot-gallery {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -75,7 +72,6 @@
 	margin-top: 0.5rem;
 }
 
-/* Medium-zoom customization */
 .medium-zoom-overlay {
 	z-index: 100;
 	background-color: #000 !important;

@@ -4,7 +4,7 @@ import { getInheritedPresetSync } from './preset'
 
 /** HTML template generation utilities for Select2 preset options */
 export class TemplateRenderer {
-  /** Escapes HTML special characters to prevent XSS */
+  /** Escapes &, < and > to prevent XSS in element content; quotes pass through, so not for attribute values */
   private static escapeHtml(str: string | null | undefined): string {
     if (!str) {
       return ''
@@ -131,7 +131,6 @@ export class TemplateRenderer {
     const maxUnit = TemplateRenderer.escapeHtml(element.getAttribute('data-max-unit'))
     const inheritedTitle = TemplateRenderer.escapeHtml(element.getAttribute('data-inherited-title'))
 
-    // For simple values without min/max sizes
     if (!minSize || !maxSize) {
       const simpleHeaderContent = valueDisplay || title
       const simpleMarkup = TemplateRenderer.createBaseTemplate(
@@ -152,7 +151,6 @@ export class TemplateRenderer {
       return simpleMarkup
     }
 
-    // Continue with existing logic for complex values
     const headerContent = isCustomValue
       ? valueDisplay
       : minSize && maxSize
@@ -222,7 +220,6 @@ export class TemplateRenderer {
       `)
     )
 
-    // Add footer with title if it's different from the display value
     if (title && title !== displayValue) {
       markup.append(
         TemplateRenderer.createFooter(`
@@ -244,7 +241,6 @@ export class TemplateRenderer {
     isTemplateResult: boolean,
     element: HTMLElement
   ): JQuery<HTMLElement> {
-    // If we have a title but no min/max sizes, render simple title-only template
     if (title && (!minSize || !maxSize)) {
       return TemplateRenderer.createBaseTemplate(
         '',
@@ -254,7 +250,6 @@ export class TemplateRenderer {
       )
     }
 
-    // If we have title and min/max sizes, render the full complex template
     if (title) {
       const headerContent = ValueFormatter.formatSizeRange(minSize, minUnit, maxSize, maxUnit, {
         includeSpan: true
@@ -344,7 +339,6 @@ export class TemplateRenderer {
       )
     }
 
-    // Handle custom presets with display_value
     if (customDisplayValue) {
       return TemplateRenderer.createCustomPresetTemplate(customDisplayValue, title)
     }
@@ -361,7 +355,7 @@ export class TemplateRenderer {
     )
   }
 
-  /** Main template selection function for Select2 */
+  /** Entry point for both Select2's `templateResult` and `templateSelection` */
   static getTemplateSelect2(
     state: TSelect2State,
     isTemplateResult: boolean

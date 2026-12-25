@@ -14,6 +14,8 @@
  * - Container with gap using e2e_gap_large preset
  * - Button with padding (dimensions control)
  * - Element using custom breakpoint preset
+ * - Container with fluid background-position (Issue #23)
+ * - Separate top-level container with a negative fluid margin-top
  *
  * Each element has a unique _element_id for easy Playwright selection.
  *
@@ -413,7 +415,6 @@ $elements = array(
 	),
 );
 
-// Delete existing test page if it exists
 $existing = get_page_by_path( $test_page_slug );
 if ( $existing ) {
 	wp_delete_post( $existing->ID, true );
@@ -423,7 +424,6 @@ if ( $existing ) {
 // Get Elementor version for metadata
 $elementor_version = defined( 'ELEMENTOR_VERSION' ) ? ELEMENTOR_VERSION : '3.27.0';
 
-// Create new test page
 $post_id = wp_insert_post(
 	array(
 		'post_title'   => 'E2E Fluid Test Page',

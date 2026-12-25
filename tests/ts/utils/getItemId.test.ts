@@ -95,7 +95,6 @@ describe('getItemId utility', () => {
     })
 
     it('handles Backbone-like model structure', () => {
-      // Simulating Backbone.Model structure
       const attributes: Record<string, string> = { _id: 'preset_custom_123' }
       const model = {
         cid: 'c1',

@@ -13,12 +13,10 @@ export class ValueFormatter {
   ): string {
     const { includeSpan = false } = options
 
-    // If min and max are equal with same unit, show single value
     if (minSize === maxSize && minUnit === maxUnit) {
       return `${minSize}${minUnit}`
     }
 
-    // Otherwise show range with divider
     if (includeSpan) {
       return `${minSize}${minUnit}<span class="select2-result-fluid-spacing-formatted__size-divider"></span>${maxSize}${maxUnit}`
     }

@@ -45,7 +45,7 @@ export function parseClampFormula(clampFormula: string): TParsedClamp | null {
   }
 
   // Extract values from clamp(min(...), calc(...), max(...))
-  // Pattern: min(VALUEunit, VALUEunit) or max(VALUEunit, VALUEunit)
+  // Pattern: min(VALUEunit, VALUEunit)
   const minMaxPattern = /min\(([^,]+),\s*([^)]+)\)/
   const match = clampFormula.match(minMaxPattern)
 
@@ -53,7 +53,6 @@ export function parseClampFormula(clampFormula: string): TParsedClamp | null {
     return null
   }
 
-  // Parse first value (could be min or max depending on values)
   const firstValue = match[1]!.trim()
   const secondValue = match[2]!.trim()
 

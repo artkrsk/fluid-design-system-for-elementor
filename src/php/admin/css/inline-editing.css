@@ -19,7 +19,7 @@
 	color: #2271b1;
 }
 
-/* Show edit icon when hovering OR when description is empty */
+/* Edit icon: shown whenever not editing, whether or not the description is empty */
 .editable-description:hover:after,
 .editable-description:not(.editing):after {
 	content: "\f464";
@@ -41,12 +41,12 @@
 	display: none;
 }
 
-/* When description text is empty, remove left margin from icon */
+/* Overrides the 4px icon margin above whenever not editing, empty or not */
 .editable-description:not(.editing):after {
 	margin-left: 0;
 }
 
-/* Hide edit icon when there's content and not hovering */
+/* Doesn't hide the icon: `~ :after` targets later siblings of .description-text, not the container's own ::after */
 .editable-description:not(:hover):not(.editing) .description-text:not(:empty)~ :after {
 	display: none;
 }
@@ -63,7 +63,6 @@
 	margin: -4px -8px;
 	/* Position to exactly match text position */
 	padding: 4px 8px;
-	/* Nice breathing space */
 	border: 1px solid #c3c4c7;
 	border-radius: 3px;
 	background: #fff;
@@ -184,7 +183,6 @@
 	margin: -6px -8px;
 	/* Position to exactly match text position */
 	padding: 6px 8px;
-	/* Nice breathing space */
 	border: 1px solid #c3c4c7;
 	border-radius: 3px;
 	background: #fff;
@@ -240,7 +238,7 @@
 	}
 }
 
-/* Enhanced focus styles for accessibility */
+/* No outline on the focused title input: the .title-input:focus border and box-shadow above mark focus */
 .editable-title input[type="text"]:focus {
 	width: 100%;
 	outline: none;

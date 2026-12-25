@@ -1,7 +1,7 @@
 /**
  * Device Inheritance Utilities
  * Pure functions for handling responsive control value inheritance.
- * Extracted for testability and easier TypeScript migration.
+ * Extracted for testability.
  */
 
 import type { IInheritedControlValue } from '../interfaces'

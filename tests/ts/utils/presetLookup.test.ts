@@ -65,7 +65,7 @@ describe('presetLookup utilities', () => {
     })
 
     it('returns true when only min_size exists (edge case)', () => {
-      // This tests the type guard behavior - it checks for both properties
+      // Despite the test name, both sizes are set: the guard requires min_size and max_size
       const partialPreset = {
         id: 'partial',
         value: 'val',

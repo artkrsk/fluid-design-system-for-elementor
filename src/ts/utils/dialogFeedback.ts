@@ -58,7 +58,7 @@ export function clearDialogError(widgetEl: HTMLElement | null): void {
   widgetEl?.querySelector(`.${ERROR_CLASS}`)?.remove()
 }
 
-/** Normalizes what the editor AJAX layer rejects with (string, Error or jqXHR-ish object) */
+/** Normalizes a rejection value of unknown shape (a string, or an object with a message) */
 export function toErrorMessage(error: unknown, fallback: string): string {
   if (typeof error === 'string' && error.trim()) {
     return error.trim()

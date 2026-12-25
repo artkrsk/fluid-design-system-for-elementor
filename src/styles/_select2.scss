@@ -6,7 +6,7 @@
     display: none;
   }
 
-  // Alternative for browsers that don't support :has()
+  // Meant as a fallback without :has(), but it never matches: Select2 inserts its container inside this one
   .select2-container--default + &::after {
     display: none;
   }

@@ -79,7 +79,7 @@
   }
 }
 
-// Dialog preview (shows value being saved)
+// Styles DialogBuilder.createPreviewDisplay(), which currently has no caller
 .e-fluid-preset-preview {
   background-color: variables.$bg-default;
   border: variables.$border-bold;
@@ -167,7 +167,7 @@
     font-style: italic;
   }
 
-  // Select2 draws its own UI and ignores the disabled prop on the native select
+  // Dim and block the whole message area, Select2's own UI included, while a request is in flight
   &.e-fluid-dialog-busy {
     .e-global__confirm-message {
       pointer-events: none;

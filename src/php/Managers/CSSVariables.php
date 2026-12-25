@@ -122,7 +122,8 @@ class CSSVariables extends BaseManager {
 
 		// Without typed arithmetic a length can't be divided by a length, so the legacy term scales a
 		// unitless diff by a px progress (right for px only), and the typed term must still parse there:
-		// the fallbacks keep it unitless and zero it. get_typed_arithmetic_css() flips which term counts.
+		// the fallbacks (vw 0, px 1) keep its progress ratio unitless, and typed 0 zeroes the term.
+		// get_typed_arithmetic_css() flips which term counts.
 		$legacy_term     = "(({$max_number} - {$min_number}) * ((100vw - {$min_screen} * 1px) / {$max_screen}) * (1 - {$typed}))";
 		$typed_term      = "(({$max_size} - {$min_size}) * (({$vw} - {$min_screen} * {$px}) / ({$max_screen} * {$px})) * {$typed})";
 		$preferred_value = "calc(({$min_size}) + {$legacy_term} + {$typed_term})";

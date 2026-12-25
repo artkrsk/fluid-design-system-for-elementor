@@ -10,6 +10,6 @@ export interface IDialogConfig {
   defaultMax: string
   /** Shown in the dialog when the request fails without a usable message */
   errorMessage: string
-  /** Resolves once the preset is saved and selected; rejects to keep the dialog open */
+  /** Resolves once the preset is saved (create mode also selects it); rejects to keep the dialog open */
   onConfirm: (name: string, group: string, minVal: string, maxVal: string) => Promise<void>
 }

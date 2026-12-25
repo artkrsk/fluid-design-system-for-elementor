@@ -1,8 +1,8 @@
 /**
  * Preset Selection and Editor Interaction Tests
  *
- * Tests the Elementor editor UI for selecting and managing fluid presets.
- * These tests interact with the editor panel, not just the frontend.
+ * Smoke tests inside the Elementor editor: the test page loads with its elements,
+ * the fluid tab exists in Site Settings, and preset CSS variables reach the preview.
  */
 
 import { expect, test } from '../fixtures'
@@ -14,7 +14,6 @@ test.describe('Editor Basic Functionality', () => {
   })
 
   test('editor loads successfully with test page', async ({ page }) => {
-    // Verify Elementor editor is active
     await expect(page.locator('.elementor-editor-active')).toBeVisible({
       timeout: 30000
     })
@@ -24,7 +23,6 @@ test.describe('Editor Basic Functionality', () => {
   test('preview frame contains test elements', async ({ editor }) => {
     const previewFrame = editor.getPreviewFrame()
 
-    // Verify our test elements exist in the preview
     await expect(previewFrame.locator(getElementSelector(TEST_ELEMENT_IDS.headingXl))).toBeVisible()
     await expect(
       previewFrame.locator(getElementSelector(TEST_ELEMENT_IDS.headingInverted))
@@ -46,12 +44,10 @@ test.describe('Site Settings Tab', () => {
       return window.$e?.run('panel/global/open')
     })
 
-    // Wait for Site Settings menu to load
     await editor.page.waitForSelector('.elementor-panel-menu-group', {
       timeout: 10000
     })
 
-    // Find our Fluid Typography & Spacing tab
     const fluidTab = editor.page.locator('.elementor-panel-menu-item:has-text("Fluid Typography")')
     await expect(fluidTab).toBeVisible()
   })
@@ -62,21 +58,17 @@ test.describe('Site Settings Tab', () => {
       return window.$e?.run('panel/global/open')
     })
 
-    // Wait for menu to appear
     await editor.page.waitForSelector('.elementor-panel-menu-group', {
       timeout: 10000
     })
 
-    // Verify our tab is registered in the component
     const availableTabs = await editor.page.evaluate(() => {
       const tabs = window.$e?.components.get('panel/global')?.getTabs() || {}
       return Object.keys(tabs)
     })
 
-    // Verify our tab is registered
     expect(availableTabs).toContain('arts-fluid-design-system-tab-fluid-typography-spacing')
 
-    // Verify the tab appears in the menu DOM
     const fluidTabInMenu = editor.page.locator(
       '.elementor-panel-menu-item:has-text("Fluid Typography")'
     )
@@ -92,7 +84,6 @@ test.describe('CSS Variable Verification in Editor', () => {
   test('fluid CSS variables are present in editor preview', async ({ editor }) => {
     const previewFrame = editor.getPreviewFrame()
 
-    // Check for CSS variables in the preview frame
     const cssVars = await previewFrame.locator('html').evaluate((el) => {
       const style = getComputedStyle(el)
       return {
@@ -102,7 +93,6 @@ test.describe('CSS Variable Verification in Editor', () => {
       }
     })
 
-    // All test variables should be present
     expect(cssVars.headingXl.trim()).toBeTruthy()
     expect(cssVars.inverted.trim()).toBeTruthy()
     expect(cssVars.gapStandard.trim()).toBeTruthy()
@@ -115,7 +105,6 @@ test.describe('CSS Variable Verification in Editor', () => {
     // Plugin dynamic style element is only created when editing
     const kitCssExists = await previewFrame.locator('html').evaluate((el) => {
       const style = getComputedStyle(el)
-      // Check if any --arts-fluid-min-screen variable exists
       return style.getPropertyValue('--arts-fluid-min-screen') !== ''
     })
 

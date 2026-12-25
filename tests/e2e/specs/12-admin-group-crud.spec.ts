@@ -5,9 +5,9 @@
  * Elementor Site Settings panel.
  *
  * Reorder is asserted through the AJAX handler rather than a jQuery-UI drag:
- * the drag gesture is the flakiest interaction in the suite and adds no
- * coverage beyond stock sortable; the handler, nonce, persistence and
- * re-render are the plugin's code.
+ * the drag gesture is the flakiest interaction in the suite. The handler, nonce,
+ * persistence and re-render are exercised; sortable.js's own drag callbacks
+ * are not.
  */
 
 import type { Page } from '@playwright/test'
@@ -122,7 +122,7 @@ test.describe('Admin group CRUD', () => {
   })
 
   test('deletes a group with presets after native confirm', async ({ page }) => {
-    // The seeded group holds one preset, so deletion asks for confirmation
+    // The seeded group holds presets, so deletion asks for confirmation
     page.on('dialog', (dialog) => dialog.accept())
 
     const row = page.locator('tr.group-row.group-custom').filter({ hasText: 'E2E Test Group' })

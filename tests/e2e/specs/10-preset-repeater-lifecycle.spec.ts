@@ -1,7 +1,7 @@
 /**
- * Site Settings repeater lifecycle — first end-to-end coverage of the
- * internal hook system (HookOnRepeaterAdd/Remove + CSSManager + the
- * StateManager removal window):
+ * Site Settings repeater lifecycle — end-to-end coverage of the internal
+ * hook system (HookOnRepeaterAdd/Remove + CSSManager + the StateManager
+ * removal bookkeeping):
  *
  *   add row    -> CSS variable appears in the preview
  *   remove row -> CSS variable is unset

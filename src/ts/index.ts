@@ -9,7 +9,7 @@ import {
   registerSliderControlView
 } from './views'
 
-// Expose DataManager globally for dialog access
+// Window global: nothing in this repo reads it, the dialogs import dataManager directly
 window.artsFluidDesignSystem = window.artsFluidDesignSystem || {}
 window.artsFluidDesignSystem.dataManager = dataManager
 

@@ -42,7 +42,8 @@ class ControlRegistry extends BaseManager {
 	}
 
 	/**
-	 * Combines built-in and custom groups metadata. Single source of truth for labels.
+	 * Combines built-in and custom groups metadata. The built-in labels are repeated in
+	 * Compatibility::get_localized_strings() for the editor.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */

@@ -11,7 +11,6 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
-    // Register global components
     app.component('CaptionedVideo', CaptionedVideo)
     app.component('CaptionedImage', CaptionedImage)
     app.component('PluginName', PluginName)

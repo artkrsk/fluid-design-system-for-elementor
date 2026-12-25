@@ -34,7 +34,6 @@ class View extends BaseManager {
 		<?php endif; ?>
 
 		<?php
-		// Add prominent link to Elementor settings for creating presets - right after title
 		$settings_url = Utilities::get_elementor_editor_site_settings_url( 'arts-fluid-design-system-tab-fluid-typography-spacing' );
 		if ( $settings_url ) :
 			?>
@@ -296,7 +295,6 @@ class View extends BaseManager {
 			<?php
 		}
 
-		// Always include the inline add row at the end
 		$this->render_inline_add_row();
 	}
 
@@ -336,7 +334,7 @@ class View extends BaseManager {
 			$group_id     = 'developer_' . $fallback_key . '_' . (string) $display_order;
 		}
 
-		// Developer groups are read-only, so no interactive elements
+		// Developer groups are read-only: no drag handle, inline editing or actions
 		$type_badge = '<span class="group-type-badge group-type-filter">' . esc_html__( 'Developer', 'fluid-design-system-for-elementor' ) . '</span>';
 
 		?>
@@ -379,14 +377,11 @@ class View extends BaseManager {
 		// Add wrapper div for smooth animations
 		echo '<div class="group-presets-wrapper">';
 
-		// Only add sortable class for non-developer groups
 		$container_class = 'preset-list' . ( $is_developer_group ? '' : ' preset-sortable-list' );
 		echo '<div class="' . esc_attr( $container_class ) . '">';
 
-		// Always render real presets first
 		if ( ! empty( $presets ) ) {
 			foreach ( $presets as $preset ) {
-				// Ensure preset is an array with string keys
 				if ( is_array( $preset ) ) {
 					/** @var array<string, mixed> $validated_preset */
 					$validated_preset = $preset;
@@ -395,7 +390,7 @@ class View extends BaseManager {
 			}
 		}
 
-		// Always render placeholder - JavaScript will handle visibility
+		// Rendered even when presets exist: CSS and accordion.js hide it until the list empties
 		echo '<div class="preset-item preset-placeholder">';
 		echo '<span class="preset-title">';
 		echo esc_html__( 'No presets found.', 'fluid-design-system-for-elementor' );
@@ -440,7 +435,6 @@ class View extends BaseManager {
 		$group_description = isset( $group['description'] ) && is_string( $group['description'] ) ? esc_html( $group['description'] ) : '';
 		$preset_count      = isset( $group['value'] ) && is_array( $group['value'] ) ? count( $group['value'] ) : 0;
 
-		// Determine row classes and icons based on type
 		$row_class     = '';
 		$type_badge    = '';
 		$order_display = '';

@@ -7,7 +7,7 @@
  * Test setup:
  * - "AAAA Arts Utilities Conflict Test" plugin loads FIRST (alphabetically)
  * - It registers a stub Arts\Utilities\Utilities class missing TypeGuards methods
- * - Fluid Design System loads SECOND and should use its own prefixed version
+ * - Fluid Design System loads after it and should use its own prefixed version
  *
  * These are the regression guard for Strauss prefixing: they fail the moment
  * the plugin resolves Arts\Utilities\Utilities instead of its own ArtsFluidDS\ copy.
@@ -34,7 +34,6 @@ test.describe('Namespace Conflict Handling', () => {
   test('WordPress admin loads without fatal errors when conflict plugin is active', async ({
     page
   }) => {
-    // Navigate to plugins page
     const response = await page.goto(`${BASE_URL}/wp-admin/plugins.php`)
 
     // Should not return 500 (PHP fatal error)
@@ -45,7 +44,6 @@ test.describe('Namespace Conflict Handling', () => {
       timeout: 15000
     })
 
-    // Verify both plugins are listed
     await expect(
       page.locator('tr[data-slug="aaaa-arts-utilities-conflict-test"]:not(.plugin-update-tr)'),
       'Conflict test plugin should be listed'
@@ -58,9 +56,8 @@ test.describe('Namespace Conflict Handling', () => {
   })
 
   test('both plugins are active simultaneously', async ({ page }) => {
-    // wp-env auto-activates every configured plugin and global setup hard-fails
-    // if it didn't, so the old conditional activate-if-needed branches here were
-    // dead code — assert the coexistence state directly.
+    // wp-env auto-activates every configured plugin, so assert the coexistence
+    // state directly instead of activating anything here.
     await page.goto(`${BASE_URL}/wp-admin/plugins.php`)
 
     await expect(
@@ -77,7 +74,6 @@ test.describe('Namespace Conflict Handling', () => {
       'Fluid Design System should be active'
     ).toBeVisible()
 
-    // No fatal error messages should have occurred
     const fatalErrors = pageErrors.filter(
       (e) =>
         e.includes('get_string_value') ||
@@ -89,15 +85,12 @@ test.describe('Namespace Conflict Handling', () => {
   })
 
   test('Fluid Design System admin page loads correctly', async ({ page }) => {
-    // Navigate to the FDS admin page
     const response = await page.goto(`${BASE_URL}/wp-admin/admin.php?page=fluid-design-system`, {
       waitUntil: 'domcontentloaded'
     })
 
-    // Should not return 500
     expect(response?.status(), 'FDS admin page should not return 500').toBeLessThan(500)
 
-    // Wait for page to fully load
     await page.waitForLoadState('load')
 
     // Page should have content (not error message)
@@ -105,23 +98,19 @@ test.describe('Namespace Conflict Handling', () => {
       timeout: 15000
     })
 
-    // Verify FDS admin content is present (Groups heading)
     await expect(
       page.locator('h2:has-text("Groups")'),
       'Groups heading should be visible'
     ).toBeVisible()
 
-    // Check for fatal error indicators in page content
     const pageContent = await page.content()
 
-    // Should not have PHP fatal errors
     expect(pageContent.includes('Fatal error'), 'Page should not contain fatal error message').toBe(
       false
     )
 
-    // Should not have "Call to undefined method" errors
-    // (Note: The conflict plugin's admin notice mentions get_string_value,
-    // but that's informational, not an error)
+    // The conflict plugin's own admin notice mentions get_string_value, so the name
+    // counts as a failure only together with "Call to undefined method"
     const hasFatalMethodError =
       pageContent.includes('Call to undefined method') && pageContent.includes('get_string_value')
     expect(hasFatalMethodError, 'Page should not show fatal method call errors').toBe(false)
@@ -131,7 +120,6 @@ test.describe('Namespace Conflict Handling', () => {
     // Navigate to Elementor menu (simpler than opening full editor)
     await page.goto(`${BASE_URL}/wp-admin/admin.php?page=elementor`)
 
-    // Verify Elementor admin page loads
     await expect(page.locator('#wpbody-content'), 'Elementor admin should be visible').toBeVisible({
       timeout: 15000
     })
@@ -146,7 +134,6 @@ test.describe('Namespace Conflict Handling', () => {
       false
     )
 
-    // No get_string_value errors in page errors
     expect(
       pageErrors.filter((e) => e.includes('get_string_value')),
       'No get_string_value errors should occur'
@@ -158,7 +145,6 @@ test.describe('Conflict Plugin Verification', () => {
   test('conflict plugin warning notice is displayed', async ({ page }) => {
     await page.goto(`${BASE_URL}/wp-admin/`)
 
-    // The conflict plugin should show a warning notice
     const warningNotice = page.locator(
       '.notice-warning:has-text("Arts Utilities Conflict Test Active")'
     )

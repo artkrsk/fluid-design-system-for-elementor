@@ -21,14 +21,13 @@
  */
 spl_autoload_register(
 	function ( $class ) {
-		// Only intercept the specific class we want to stub
 		if ( $class === 'Arts\\Utilities\\Utilities' ) {
 			require_once __DIR__ . '/includes/class-utilities-stub.php';
 			return true;
 		}
 		return false;
 	},
-	true,  // throw exceptions on failure
+	true,  // $throw: ignored since PHP 8.0, registration always throws on failure
 	true   // prepend to autoloader stack (critical for loading FIRST)
 );
 
@@ -38,7 +37,6 @@ if ( ! class_exists( 'Arts\\Utilities\\Utilities', false ) ) {
 	class_exists( 'Arts\\Utilities\\Utilities' );
 }
 
-// Add admin notice to indicate the conflict test is active
 add_action(
 	'admin_notices',
 	function () {

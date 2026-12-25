@@ -77,7 +77,7 @@ class Compatibility extends BaseManager {
 			'addPreset'           => esc_html__( 'Add Preset', 'fluid-design-system-for-elementor' ),
 			'newPreset'           => esc_html__( 'New Preset', 'fluid-design-system-for-elementor' ),
 
-			// StateManager strings
+			// Unsaved-changes strings, read by no TS code
 			'saveChanges'         => esc_html__( 'Save Changes', 'fluid-design-system-for-elementor' ),
 			'saveChangesMessage'  => esc_html__( "Would you like to save the changes you've made?", 'fluid-design-system-for-elementor' ),
 			'discard'             => esc_html__( 'Discard', 'fluid-design-system-for-elementor' ),

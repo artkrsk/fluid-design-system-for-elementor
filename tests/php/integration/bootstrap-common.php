@@ -3,11 +3,11 @@
  * Shared bootstrap for the wp-env integration suites.
  *
  * Runs INSIDE the wp-env tests container: WP_TESTS_DIR points at the WordPress
- * core PHPUnit test library the image ships. That library requires PHPUnit <= 9.6
- * (the container's global phpunit is 10.x and incompatible), so the suites run
- * with the plugin's own dev vendor exposed at tests/php/dev-vendor via the
- * .wp-env.json mapping — that provides both vendor/bin/phpunit 9.6 and the
- * Yoast polyfills the WP library needs.
+ * core PHPUnit test library the image ships. The suites run
+ * with PHPUnit 9.6 and the Yoast polyfills from the isolated Composer project in
+ * tests/php/tools, mounted with the rest of tests/ by .wp-env.json. It is a
+ * separate project because running the plugin's own vendor as the test runner
+ * collides on ComposerAutoloaderInit and fatals.
  *
  * @package Arts\FluidDesignSystem\Tests
  */

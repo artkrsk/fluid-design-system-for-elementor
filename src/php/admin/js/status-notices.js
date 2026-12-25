@@ -8,10 +8,8 @@
 ;(function ($) {
   'use strict'
 
-  // Global timeout tracking for status messages
   let statusTimeout = null
 
-  // Default configuration
   const defaultConfig = {
     hideDelays: {
       loading: false, // Never auto-hide loading
@@ -33,13 +31,10 @@
     }
   }
 
-  /**
-   * Show status message in the dedicated status area
-   */
   function showStatus(type, message, options = {}) {
     let $statusArea = $('.fluid-status-area')
 
-    // Clear any existing timeout to prevent conflicts
+    // A previous message's pending auto-hide would otherwise hide this one early
     clearStatusTimeout()
 
     // Status area should be pre-rendered in PHP
@@ -50,28 +45,22 @@
     // Map error type to is-error class to avoid WordPress conflicts
     const cssClass = type === 'error' ? 'is-error' : type
 
-    // Clear existing content and state
     $statusArea.removeClass('hidden loading success is-error warning info').addClass(cssClass)
 
     // Clear any inline styles that might interfere
     $statusArea.removeAttr('style')
 
-    // Set content based on type with unified icons
     setStatusContent($statusArea, type, message)
 
-    // Handle auto-hide timing with proper timeout management
     handleAutoHide(type, options)
   }
 
-  /**
-   * Create status area dynamically if not found
-   */
   function createStatusArea() {
     const $statusArea = $('<div class="fluid-status-area hidden"></div>')
     const $container = $('.fluid-save-changes-row')
 
     if ($container.length === 0) {
-      // Fallback: append to form or main container
+      // Fallback: prepend to form or main container
       const $fallback = $('#fluid-groups-form, .fluid-design-system-form-page').first()
       $fallback.prepend($statusArea)
     } else {
@@ -81,9 +70,6 @@
     return $statusArea
   }
 
-  /**
-   * Set status content based on type
-   */
   function setStatusContent($statusArea, type, message) {
     const iconMap = {
       loading: '<div class="spinner is-active"></div>',
@@ -97,9 +83,6 @@
     $statusArea.html(`${icon}<span>${message}</span>`)
   }
 
-  /**
-   * Handle auto-hide timing
-   */
   function handleAutoHide(type, options) {
     const config = { ...defaultConfig.autoHide, ...options }
 
@@ -115,9 +98,6 @@
     }
   }
 
-  /**
-   * Clear status timeout
-   */
   function clearStatusTimeout() {
     if (statusTimeout) {
       clearTimeout(statusTimeout)
@@ -125,9 +105,6 @@
     }
   }
 
-  /**
-   * Hide status area
-   */
   function hideStatus() {
     clearStatusTimeout()
 
@@ -136,13 +113,9 @@
     // Add hidden class with smooth transition
     $statusArea.addClass('hidden')
 
-    // Remove all status type classes to reset state
     $statusArea.removeClass('loading success is-error warning info')
   }
 
-  /**
-   * Show unsaved changes status
-   */
   function showUnsavedChanges() {
     const message =
       typeof fluidDesignSystemAdmin !== 'undefined' &&
@@ -180,7 +153,7 @@
       })
     }
 
-    // Decode HTML entities that might come from WordPress localization
+    // Strings are esc_html__()'d in Frontend.php and wp_localize_script() leaves nested values encoded
     // Decode &amp; LAST to prevent double-unescaping
     message = message
       .replace(/&quot;/g, '"')
@@ -193,17 +166,12 @@
     return message
   }
 
-  /**
-   * Show validation feedback for different scenarios
-   */
   function showValidationFeedback(scenario, data = {}) {
-    // Get localized strings from backend
     const strings =
       typeof fluidDesignSystemAdmin !== 'undefined' && fluidDesignSystemAdmin.strings
         ? fluidDesignSystemAdmin.strings
         : {}
 
-    // Build message based on scenario and localized strings
     let message = ''
 
     switch (scenario) {
@@ -252,7 +220,6 @@
         break
     }
 
-    // Determine status type based on scenario
     let statusType = 'error'
     let options = {}
 
@@ -275,7 +242,6 @@
   function clearValidationFeedback() {
     const $statusArea = $('.fluid-status-area')
 
-    // Clear any existing timeout
     clearStatusTimeout()
 
     // Only clear if showing validation-related status
@@ -284,23 +250,14 @@
     }
   }
 
-  /**
-   * Show quick success feedback
-   */
   function showSuccess(message, options = {}) {
     showStatus('success', message, options)
   }
 
-  /**
-   * Show error feedback
-   */
   function showError(message, options = {}) {
     showStatus('error', message, options)
   }
 
-  /**
-   * Show loading state
-   */
   function showLoading(message) {
     const defaultMessage =
       typeof fluidDesignSystemAdmin !== 'undefined' &&
@@ -312,31 +269,19 @@
     showStatus('loading', message || defaultMessage, { autoHide: false })
   }
 
-  /**
-   * Show info message
-   */
   function showInfo(message, options = {}) {
     showStatus('info', message, options)
   }
 
-  /**
-   * Show warning message
-   */
   function showWarning(message, options = {}) {
     showStatus('warning', message, options)
   }
 
-  /**
-   * Check if status area is currently showing a message
-   */
   function isVisible() {
     const $statusArea = $('.fluid-status-area')
     return $statusArea.length > 0 && !$statusArea.hasClass('hidden')
   }
 
-  /**
-   * Get current status type
-   */
   function getCurrentType() {
     const $statusArea = $('.fluid-status-area')
 

@@ -14,7 +14,7 @@ function makeSelect(attrs: Record<string, string> = {}): HTMLSelectElement {
   return select
 }
 
-/** Stub the anchor CSS custom properties read from the preview root (avoids jsdom CSS-var quirks) */
+/** Stub the anchor CSS custom properties read from the preview root */
 function stubAnchorVars(vars: Record<string, string>): void {
   vi.spyOn(window, 'getComputedStyle').mockReturnValue({
     getPropertyValue: (name: string) => vars[name] ?? ''

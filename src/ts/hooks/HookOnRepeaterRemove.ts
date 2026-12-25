@@ -53,6 +53,6 @@ export class HookOnRepeaterRemove extends commandSystem.modules.hookUI.Before {
 
     cssManager.unsetCssVariable(removedItemId)
 
-    return true // Always continue with the command
+    return true // UI hooks cannot block the command; the value is ignored
   }
 }

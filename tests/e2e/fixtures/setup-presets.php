@@ -5,12 +5,12 @@
  * Usage: wp eval-file tests/e2e/fixtures/setup-presets.php
  *
  * This script:
- * 1. Creates/updates the custom test group in wp_options
+ * 1. Resets the custom groups option to the test group alone and drops the saved main-group order
  * 2. Seeds test presets into Kit settings (typography, spacing, custom group)
  * 3. Clears Elementor CSS cache to regenerate styles
  *
- * Preset IDs are prefixed with 'e2e_' to avoid conflicts with user presets.
- * Existing e2e_ presets are replaced on each run for idempotency.
+ * Seeded preset IDs are prefixed with 'e2e_'. Each run replaces the preset repeaters
+ * wholesale, so it is a full reset that keeps no other presets.
  *
  * @package Arts\FluidDesignSystem\Tests
  */
@@ -243,7 +243,7 @@ if ( ! is_array( $settings ) ) {
 }
 
 // Step 4: Replace the seeded preset arrays WHOLESALE. Presets created by
-// mutating specs (dialog/ability flows) carry no e2e_ prefix, so a
+// mutating specs (dialog/repeater flows) carry no e2e_ prefix, so a
 // filter-and-append would let them accrete across runs.
 foreach ( $test_presets as $control_id => $presets ) {
 	$settings[ $control_id ] = $presets;

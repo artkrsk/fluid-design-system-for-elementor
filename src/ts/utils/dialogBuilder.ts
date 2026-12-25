@@ -67,7 +67,6 @@ export class DialogBuilder {
       return
     }
 
-    // Add all groups with proper IDs
     for (const group of groups) {
       $select.append(
         jQuery('<option>', {
@@ -77,7 +76,6 @@ export class DialogBuilder {
       )
     }
 
-    // Pre-select group if provided
     if (defaultGroup) {
       $select.val(defaultGroup)
     }

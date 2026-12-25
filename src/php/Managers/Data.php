@@ -101,7 +101,7 @@ class Data extends BaseManager {
 	/**
 	 * ID format: sanitized_name_timestamp for uniqueness.
 	 *
-	 * @return string|false Group ID on success, false if name exists.
+	 * @return string|false Group ID on success, false if the name exists or the save fails.
 	 */
 	public function create_group( string $name, string $description = '' ) {
 		$groups         = $this->get_custom_groups();

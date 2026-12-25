@@ -22,7 +22,7 @@ import {
 
 const TEST_PAGE_URL = `/${TEST_PAGE_SLUG}/`
 
-/** Tolerance for computed value assertions (in pixels) */
+/** toBeCloseTo() numDigits, not a pixel tolerance: 1 requires a difference under 0.05px */
 const VALUE_TOLERANCE = 1
 
 test.describe('Inverted Min/Max (min > max)', () => {
@@ -81,7 +81,6 @@ test.describe('Inverted Min/Max (min > max)', () => {
       .toBeCloseTo(getExpectedValue('e2e_inverted', 1920), VALUE_TOLERANCE)
     const largeValue = await heading.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
 
-    // Value should DECREASE as viewport increases (inverted behavior)
     expect(smallValue).toBeGreaterThan(largeValue)
   })
 })
@@ -202,7 +201,6 @@ test.describe('CSS Variable Presence', () => {
       }
     })
 
-    // All variables should be defined (non-empty)
     expect(cssVars.headingXl).toBeTruthy()
     expect(cssVars.inverted).toBeTruthy()
     expect(cssVars.negative).toBeTruthy()
@@ -222,7 +220,6 @@ test.describe('CSS Variable Presence', () => {
       }
     })
 
-    // Variables should contain clamp() function
     const clampRegex = /clamp\([^)]+\)/
     expect(cssVars.headingXl).toMatch(clampRegex)
     expect(cssVars.gapStandard).toMatch(clampRegex)
@@ -289,8 +286,8 @@ test.describe('CSS Formula Structure', () => {
     expect(cssVar).toContain('10px')
     expect(cssVar).toContain('100px')
     expect(cssVar).toMatch(/clamp\(/)
-    // Custom breakpoints should affect the calc() portion
-    // The formula will reference custom min/max screen widths (400/1600)
+    // Only the bounds are asserted here: the 400/1600 screen widths sit in the calc() term,
+    // and the Custom Breakpoints tests above check them through computed sizes
   })
 
   test('e2e_rem_units formula contains rem values', async ({ page }) => {
@@ -343,8 +340,8 @@ test.describe('CSS Formula Structure', () => {
       )
     })
 
-    // When min = max (20px), the plugin optimizes the formula to just "20px"
-    // instead of the full clamp(20px, calc(...), 20px)
+    // When min = max (20px), Units::optimize_fluid_css_post_parse() reduces the whole
+    // clamp() in :root to "20px"
     expect(cssVar.trim()).toBe('20px')
   })
 

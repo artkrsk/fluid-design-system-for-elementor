@@ -20,7 +20,7 @@ import {
 
 const TEST_PAGE_URL = `/${TEST_PAGE_SLUG}/`
 
-/** Tolerance for computed value assertions (in pixels) */
+/** toBeCloseTo() numDigits, not pixels: 1 passes values within 0.05px of the target */
 const VALUE_TOLERANCE = 1
 
 test.describe('Inline fluid values without presets', () => {

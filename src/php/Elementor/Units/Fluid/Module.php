@@ -21,7 +21,7 @@ use Arts\FluidDesignSystem\Managers\Data;
 use Arts\FluidDesignSystem\Services\KitRepeaterService;
 
 /**
- * AJAX handlers for fluid preset CRUD operations.
+ * AJAX handlers for reading, creating and updating fluid presets.
  *
  * @since 1.0.0
  */
@@ -121,7 +121,7 @@ class Module extends Module_Base {
 			return $result;
 		}
 
-		// Mark filter-added groups as non-editable (Kit presets remain editable)
+		// Told apart by position only: groups past the original count are treated as filter-added
 		$num_kit_groups = count( $result );
 		for ( $i = $num_kit_groups; $i < count( $filtered_result ); $i++ ) {
 			if ( ! isset( $filtered_result[ $i ] ) || ! is_array( $filtered_result[ $i ] ) ) {
@@ -331,7 +331,7 @@ class Module extends Module_Base {
 	/**
 	 * Creates preset in Kit via KitRepeaterService::add_item(). Uses isset() for validation since '0' is valid.
 	 *
-	 * @param array<string, mixed> $data title, min_size, min_unit, max_size, max_unit, group.
+	 * @param array<string, mixed> $data title, min_size, min_unit, max_size, max_unit; optional id, group.
 	 * @return array<string, mixed> success, id, title, control_id.
 	 * @throws \Exception On validation/permission failure.
 	 */

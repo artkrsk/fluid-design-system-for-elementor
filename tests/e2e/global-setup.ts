@@ -28,7 +28,7 @@ async function globalSetup(config: FullConfig) {
   // Step 3: Create test page via WP-CLI
   await createTestPage()
 
-  // Step 4: Verify wp-env activated all plugins; clear Elementor's one-time
+  // Step 4: Verify wp-env activated this plugin and Elementor; clear Elementor's one-time
   // activation redirect so it can't hijack the first admin navigation
   verifyPluginsActive()
 
@@ -165,7 +165,7 @@ function logEnvironmentDiagnostics(): void {
 }
 
 /**
- * Assert wp-env auto-activated every plugin from .wp-env.json and delete
+ * Assert wp-env auto-activated this plugin and Elementor, and delete
  * Elementor's activation-redirect transient. The old UI-based activation via
  * plugins.php is gone: without a browser in setup, Elementor's one-time
  * redirect would otherwise land on the first test navigation instead.

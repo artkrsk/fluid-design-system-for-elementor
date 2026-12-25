@@ -17,12 +17,12 @@
     // Initialize accordions
     $(document).on('click', '.group-chevron', handleChevronClick)
 
-    // Initialize all visible preset lists
+    // Initialize all preset lists, collapsed ones included
     $('.preset-sortable-list').each(function () {
       initPresetList($(this))
     })
 
-    // Initialize preset lists when accordions expand
+    // Nothing in this plugin triggers accordion-expanded; handleChevronClick initializes lists itself
     $(document).on('accordion-expanded', function (e, $presetsRow) {
       const $list = $presetsRow.find('.preset-sortable-list')
       if ($list.length && !$list.hasClass('ui-sortable')) {
@@ -57,20 +57,17 @@
         // Add dragging state to body for placeholder styling
         $('body').addClass('ui-sortable-helper-active')
 
-        // Simple visual feedback
         ui.placeholder.height(ui.helper.outerHeight())
 
-        // Placeholders remain visible as drop targets (styled via CSS)
+        // Empty lists keep their .preset-placeholder visible as a drop target (styled in accordion.css)
       },
 
       stop: function (event, ui) {
-        // Remove dragging state from body
         $('body').removeClass('ui-sortable-helper-active')
 
-        // Update empty states and placeholder visibility
         updatePresetListStates()
 
-        // Save after any change
+        // Save after every drag, even one that changed nothing
         scheduleSnapshot()
       }
     })
@@ -152,10 +149,8 @@
       window.FluidDesignSystemAdmin.statusNotices.showLoading('Saving Changes...')
     }
 
-    // Collect the snapshot
     const snapshot = collectSnapshot()
 
-    // Send to server
     $.ajax({
       url: window.fluidDesignSystemAdmin.ajaxUrl,
       type: 'POST',
@@ -167,7 +162,6 @@
       },
       success: function (response) {
         if (response.success) {
-          // Update preset counts in the table
           updatePresetCounts()
 
           if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.statusNotices) {
@@ -206,7 +200,6 @@
         return // Skip invalid groups
       }
 
-      // Map group ID to control ID
       const controlId = mapGroupToControl(groupId)
       if (!controlId) {
         return // Skip if no mapping
@@ -249,7 +242,7 @@
       return groupId
     }
 
-    // Custom groups
+    // Anything else is taken as a custom group id, developer-group rows included
     return `fluid_custom_${groupId}_presets`
   }
 

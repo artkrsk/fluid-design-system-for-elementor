@@ -28,10 +28,8 @@ test.describe('Developer Groups Table', () => {
     await page.goto(ADMIN_PAGE_URL)
     await waitForWpAdmin(page)
 
-    // Verify Developer Groups section exists
     await expect(page.locator('#fluid-developer-groups-table')).toBeVisible()
 
-    // Check for the heading
     const developerHeading = page.locator('h3:has-text("Developer Groups")')
     await expect(developerHeading).toBeVisible()
 
@@ -43,7 +41,6 @@ test.describe('Developer Groups Table', () => {
     await page.goto(ADMIN_PAGE_URL)
     await waitForWpAdmin(page)
 
-    // Verify table structure exists
     await expect(page.locator('#fluid-developer-groups-table-list')).toBeVisible()
 
     // Developer groups should not have edit/delete action buttons
@@ -56,16 +53,13 @@ test.describe('Developer Groups Table', () => {
     await page.goto(ADMIN_PAGE_URL)
     await waitForWpAdmin(page)
 
-    // Verify the "Why use Developer Groups?" collapsible section exists
     const detailsSection = page.locator(
       'details:has(summary:has-text("Why use Developer Groups?"))'
     )
     await expect(detailsSection).toBeVisible()
 
-    // Expand the details to verify content
     await detailsSection.click()
 
-    // Check for key documentation points
     await expect(page.locator('text=design system tokens')).toBeVisible()
   })
 })
