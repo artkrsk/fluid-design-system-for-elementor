@@ -3,7 +3,7 @@
   "version": "2.8.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=24"
   },
@@ -19,7 +19,7 @@
   "devDependencies": {
     "@artemsemkin/elementor-types": "^2.1.0",
     "@arts/wp-plugin-tooling": "github:artkrsk/wp-plugin-tooling",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@playwright/test": "^1.66.0",
     "@types/jquery": "^4.0.1",
     "@types/node": "^26.6.12",
