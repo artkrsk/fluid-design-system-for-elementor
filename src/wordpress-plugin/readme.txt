@@ -4,7 +4,7 @@ Tags: typography, spacing, responsive, fluid, elementor
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 Text Domain: fluid-design-system-for-elementor
@@ -204,7 +204,7 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 
 == Changelog ==
 
-= 2.8.1 =
+= 2.8.1 – December 29, 2026 =
 * fixed: sites with Elementor older than 3.27 now see a notice about the required version.
 * fixed: the notices about Elementor now show this plugin's name instead of "Arts Elementor Extension".
 
