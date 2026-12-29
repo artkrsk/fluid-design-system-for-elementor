@@ -207,7 +207,7 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 = 2.8.2 – December 29, 2026 =
 * fixed: the unsaved-changes warning on the Groups page no longer disappears too early.
 * fixed: AI assistants can no longer save a preset into a group that doesn't exist.
-* security: preset names and units are now escaped when shown in the Elementor editor.
+* fixed: inherited preset labels on tablet and phone match the other preset labels.
 
 = 2.8.1 – December 29, 2026 =
 * fixed: sites with Elementor older than 3.27 now see a notice about the required version.
