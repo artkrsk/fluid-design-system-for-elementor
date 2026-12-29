@@ -204,6 +204,11 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 
 == Changelog ==
 
+= 2.8.2 =
+* fixed: the unsaved-changes warning on the Groups page no longer disappears too early.
+* fixed: AI assistants can no longer save a preset into a group that doesn't exist.
+* security: preset names and units are now escaped when shown in the Elementor editor.
+
 = 2.8.1 – December 29, 2026 =
 * fixed: sites with Elementor older than 3.27 now see a notice about the required version.
 * fixed: the notices about Elementor now show this plugin's name instead of "Arts Elementor Extension".
