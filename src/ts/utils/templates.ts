@@ -93,10 +93,10 @@ export class TemplateRenderer {
       const { min_size, min_unit, max_size, max_unit, title } = inheritedPreset
       return TemplateRenderer.createComplexPresetTemplate(
         min_size,
-        min_unit,
+        TemplateRenderer.escapeHtml(min_unit),
         max_size,
-        max_unit,
-        title
+        TemplateRenderer.escapeHtml(max_unit),
+        TemplateRenderer.escapeHtml(title)
       )
     }
 
