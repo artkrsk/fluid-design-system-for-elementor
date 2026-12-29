@@ -693,7 +693,7 @@ class Abilities extends BaseManager {
 	public function execute_create_preset( array $input ) {
 		/** @var string $group_id_raw */
 		$group_id_raw = $input['group_id'] ?? 'fluid_spacing_presets';
-		$control_id   = $this->resolve_control_id( $group_id_raw );
+		$control_id   = $this->resolve_target_control_id( $group_id_raw );
 		if ( is_wp_error( $control_id ) ) {
 			return $control_id;
 		}
@@ -821,6 +821,12 @@ class Abilities extends BaseManager {
 		/** @var string|null $new_group_id */
 		$new_group_id = $input['new_group_id'] ?? null;
 
+		// Resolved before anything is saved, so an unknown target leaves the preset untouched.
+		$new_control_id = $new_group_id === null ? $control_id : $this->resolve_target_control_id( $new_group_id );
+		if ( is_wp_error( $new_control_id ) ) {
+			return $new_control_id;
+		}
+
 		try {
 			$item           = KitRepeaterService::get_item( $kit, $control_id, $preset_id );
 			$updated_fields = array();
@@ -856,16 +862,9 @@ class Abilities extends BaseManager {
 				KitRepeaterService::update_item( $kit, $control_id, $preset_id, $updated_fields );
 			}
 
-			if ( $new_group_id !== null ) {
-				$new_control_id = $this->resolve_control_id( $new_group_id );
-				if ( is_wp_error( $new_control_id ) ) {
-					return $new_control_id;
-				}
-
-				if ( $new_control_id !== $control_id ) {
-					KitRepeaterService::move_item( $kit, $control_id, $new_control_id, $preset_id );
-					$control_id = $new_control_id;
-				}
+			if ( $new_control_id !== $control_id ) {
+				KitRepeaterService::move_item( $kit, $control_id, $new_control_id, $preset_id );
+				$control_id = $new_control_id;
 			}
 
 			$item = KitRepeaterService::get_item( $kit, $control_id, $preset_id );
@@ -990,7 +989,7 @@ class Abilities extends BaseManager {
 
 		/** @var string $to_group_raw */
 		$to_group_raw  = $input['to_group_id'];
-		$to_control_id = $this->resolve_control_id( $to_group_raw );
+		$to_control_id = $this->resolve_target_control_id( $to_group_raw );
 		if ( is_wp_error( $to_control_id ) ) {
 			return $to_control_id;
 		}
@@ -1045,7 +1044,8 @@ class Abilities extends BaseManager {
 	}
 
 	/**
-	 * Resolves a group_id or control_id to a Kit control_id.
+	 * Resolves the group a preset is read or taken from. Kit keys whose group is gone still resolve,
+	 * so presets left in them can be moved out or deleted.
 	 *
 	 * @return string|WP_Error
 	 */
@@ -1054,15 +1054,39 @@ class Abilities extends BaseManager {
 			return $group_id;
 		}
 
-		$control_id = ControlRegistry::get_kit_control_id( $group_id );
-		if ( $control_id !== false ) {
+		$control_id = $this->resolve_target_control_id( $group_id );
+		if ( ! is_wp_error( $control_id ) ) {
 			return $control_id;
 		}
 
-		// Reached by the short names "spacing"/"typography" and by groups with no Kit key yet.
-		$generated = ControlRegistry::generate_control_id( $group_id );
-		if ( ControlRegistry::is_valid_control_id( $generated ) ) {
-			return $generated;
+		$kit_control_id = ControlRegistry::get_kit_control_id( $group_id );
+
+		return $kit_control_id !== false ? $kit_control_id : $control_id;
+	}
+
+	/**
+	 * Resolves the group a preset is written to. Only existing groups resolve: a preset saved under
+	 * any other Kit key is not shown anywhere and gets no CSS variable.
+	 *
+	 * @return string|WP_Error
+	 */
+	private function resolve_target_control_id( string $group_id ) {
+		$builtin_controls = ControlRegistry::get_builtin_control_mappings();
+		if ( isset( $builtin_controls[ $group_id ] ) ) {
+			return $group_id;
+		}
+
+		$parsed = ControlRegistry::parse_control_id( $group_id );
+		foreach ( array( $group_id, $parsed['group_id'] ?? '' ) as $custom_group_id ) {
+			if ( $this->data_manager()->group_exists( $custom_group_id ) ) {
+				return ControlRegistry::get_custom_group_control_id( $custom_group_id );
+			}
+		}
+
+		// The short names "spacing" and "typography".
+		$control_id = ControlRegistry::generate_control_id( $group_id );
+		if ( isset( $builtin_controls[ $control_id ] ) ) {
+			return $control_id;
 		}
 
 		return new WP_Error(
