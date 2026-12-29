@@ -108,6 +108,12 @@
   function hideStatus() {
     clearStatusTimeout()
 
+    // Other messages only cover the warning: it comes back while something is still unsaved
+    if ($('body').hasClass('has-unsaved-changes')) {
+      showUnsavedChanges()
+      return
+    }
+
     const $statusArea = $('.fluid-status-area')
 
     // Add hidden class with smooth transition
