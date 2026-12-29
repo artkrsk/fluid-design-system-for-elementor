@@ -4,7 +4,7 @@ Tags: typography, spacing, responsive, fluid, elementor
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.8.1
+Stable tag: 2.8.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 Text Domain: fluid-design-system-for-elementor
@@ -203,6 +203,11 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 5. Applying fluid unit for "gaps" control
 
 == Changelog ==
+
+= 2.8.2 – December 29, 2026 =
+* fixed: the unsaved-changes warning on the Groups page no longer disappears too early.
+* fixed: AI assistants can no longer save a preset into a group that doesn't exist.
+* fixed: inherited preset labels on tablet and phone match the other preset labels.
 
 = 2.8.1 – December 29, 2026 =
 * fixed: sites with Elementor older than 3.27 now see a notice about the required version.
