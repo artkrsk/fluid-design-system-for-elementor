@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.1 – December 29, 2026
+
+* fixed: sites with Elementor older than 3.27 now see a notice about the required version.
+* fixed: the notices about Elementor now show this plugin's name instead of "Arts Elementor Extension".
+
 ## 2.8.0 – December 17, 2026
 
 * added: AI assistants can change an existing preset's min and max sizes.
