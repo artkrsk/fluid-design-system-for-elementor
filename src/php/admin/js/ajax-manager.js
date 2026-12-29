@@ -187,6 +187,8 @@
           }
         } else {
           if (typeof errorCallback === 'function') {
+            // Nothing below replaces the loading message, and it never hides by itself
+            hideStatus()
             errorCallback(response)
           } else {
             if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.statusNotices) {
@@ -195,9 +197,6 @@
             }
           }
         }
-
-        // Auto-hide after 5s: cuts short the 8s statusNotices gives errors, and hides any newer message too
-        setTimeout(hideStatus, 5000)
       },
       error: function (xhr, status, error) {
         $('body').removeClass('ajax-operation-pending')
@@ -213,9 +212,6 @@
           const message = fluidDesignSystemAdmin.strings.ajaxError || `Request failed: ${error}`
           window.FluidDesignSystemAdmin.statusNotices.showError(message)
         }
-
-        // Auto-hide status after 5 seconds
-        setTimeout(hideStatus, 5000)
       }
     })
   }
@@ -424,9 +420,6 @@
       window.FluidDesignSystemAdmin.base.updateFormDataFromTempGroups()
     }
 
-    // Meant to highlight the save button, but base.js matches only fields inside the form, not the form itself
-    $('#fluid-groups-form').trigger('change')
-
     // Remove ajax-operation-pending class since this was a client-side operation
     $('body').removeClass('ajax-operation-pending')
 
@@ -449,9 +442,6 @@
     ) {
       window.FluidDesignSystemAdmin.base.updateFormDataFromTempGroups()
     }
-
-    // Reordering requires saving; this trigger on the form itself does not reach base.js's field-only handler
-    $('#fluid-groups-form').trigger('change')
 
     // Remove ajax-operation-pending class since this was a client-side operation
     $('body').removeClass('ajax-operation-pending')

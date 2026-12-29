@@ -126,34 +126,39 @@
   }
 
   /**
+   * Show or clear the unsaved state. Only new groups and groups marked for deletion wait for Save Changes,
+   * so it is read from their rows: renames and reorders save over AJAX.
+   */
+  function updateUnsavedState() {
+    const hasChanges =
+      $('#fluid-groups-tbody').find('.temp-new-group, .marked-for-deletion').length > 0
+    const statusNotices = window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.statusNotices
+
+    // Add class to body to trigger CSS animation for Save Changes button only
+    $('body').toggleClass('has-unsaved-changes', hasChanges)
+
+    if (!statusNotices) {
+      return
+    }
+
+    if (hasChanges) {
+      statusNotices.showUnsavedChanges()
+    } else if (statusNotices.getCurrentType() === 'warning') {
+      statusNotices.hideStatus()
+    }
+  }
+
+  /**
    * Initialize save changes highlight functionality
    */
   function initSaveChangesHighlight() {
-    let hasChanges = false
-
-    // Monitor form changes that actually require "Save Changes"
+    // Monitor form changes that may require "Save Changes"
     // Inline-edit inputs save over AJAX; add-row inputs only matter once they become a row
     // Use event delegation to handle dynamically added form elements
     $(document).on(
       'change input',
       'form input:not(.title-input):not(.description-input):not(.add-title-input):not(.add-description-input), form textarea, form select',
-      function () {
-        // Skip if this is an AJAX operation
-        if ($('body').hasClass('ajax-operation-pending')) {
-          return
-        }
-
-        if (!hasChanges) {
-          hasChanges = true
-          // Add class to body to trigger CSS animation for Save Changes button only
-          $('body').addClass('has-unsaved-changes')
-
-          // Show unsaved changes status
-          if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.ajax) {
-            window.FluidDesignSystemAdmin.statusNotices.showUnsavedChanges()
-          }
-        }
-      }
+      updateUnsavedState
     )
 
     // Reset on form submit (use event delegation)
@@ -161,30 +166,11 @@
       // Update form data from temporary groups before submission
       updateFormDataFromTempGroups()
 
-      hasChanges = false
       $('body').removeClass('has-unsaved-changes')
 
       // Hide unsaved changes status
       if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.ajax) {
         window.FluidDesignSystemAdmin.ajax.hideStatus()
-      }
-    })
-
-    // Also reset when AJAX operations complete successfully
-    $(document).on('ajaxSuccess', function () {
-      // Only reset for non-destructive operations that don't require save
-      if (!$('body').hasClass('ajax-operation-pending')) {
-        hasChanges = false
-        $('body').removeClass('has-unsaved-changes')
-
-        // Only hide status if it's currently showing a warning (unsaved changes)
-        // Don't hide success/error messages - let them auto-hide after their timeout
-        if (window.FluidDesignSystemAdmin && window.FluidDesignSystemAdmin.ajax) {
-          const $statusArea = $('.fluid-status-area')
-          if ($statusArea.hasClass('warning')) {
-            window.FluidDesignSystemAdmin.ajax.hideStatus()
-          }
-        }
       }
     })
   }
@@ -1011,7 +997,7 @@
       window.FluidDesignSystemAdmin.sortable.updateOrderNumbers()
     }
 
-    // Don't trigger change for temporary group deletion - they were never saved
+    updateUnsavedState()
   }
 
   /**
