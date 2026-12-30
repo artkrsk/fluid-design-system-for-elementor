@@ -315,6 +315,9 @@ The plugin uses the CSS `clamp()` function, which is supported by all modern bro
 * improved: updated to modern PHP standards for improved security.
 * updated: PHP 8.0 is now the minimum version.
 
+= 1.1.3 – December 1, 2025 =
+* improved: confirmed compatibility with WordPress 6.9.
+
 = 1.1.2 – November 18, 2025 =
 * improved: searching for a group name now shows all presets of that group.
 
