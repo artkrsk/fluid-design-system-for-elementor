@@ -15,13 +15,14 @@ export function generateClampFormula(
   const minScreen = `var(${FORMULA.VAR_MIN_SCREEN_VALUE})`
   const screenDiff = `var(${FORMULA.VAR_SCREEN_DIFF})`
 
+  const screen = `var(${FORMULA.VAR_SCREEN}, 100vw)`
   const typed = `var(${FORMULA.VAR_TYPED}, 0)`
   const vw = `var(${FORMULA.VAR_VW}, 0)`
   const px = `var(${FORMULA.VAR_PX}, 1)`
 
   // Legacy term: unitless diff × px progress (engines without typed arithmetic, right for px only).
   // Typed term: unit-carrying diff × unitless progress. The switch vars pick one; see CSSVariables.php.
-  const legacyTerm = `((${maxSize} - ${minSize}) * ((100vw - ${minScreen} * 1px) / ${screenDiff}) * (1 - ${typed}))`
+  const legacyTerm = `((${maxSize} - ${minSize}) * ((${screen} - ${minScreen} * 1px) / ${screenDiff}) * (1 - ${typed}))`
   const typedTerm = `((${maxValue} - ${minValue}) * ((${vw} - ${minScreen} * ${px}) / (${screenDiff} * ${px})) * ${typed})`
 
   const preferredValue = `calc((${minValue}) + ${legacyTerm} + ${typedTerm})`

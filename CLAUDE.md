@@ -85,6 +85,7 @@ docs/                     VitePress user docs — `pnpm dev` serves these, not t
 - `CSSVariables` — `get_clamp_formula($min,$max,$minScreen?,$screenRange?): string` — both screen args
   are **unitless**; the 4th is the min-to-max screen **range** used as the scaling divisor, not the max
   breakpoint; `get_typed_arithmetic_css()` → the `@supports` block that switches the formula's term;
+  `get_screen_css()` → the registered `--arts-fluid-screen` on `:root`;
   `get_css_var_preset($id): string` → `--arts-fluid-preset--{id}`.
 - `Data` — custom-group CRUD over option `arts_fluid_design_system_custom_groups`, + main-group ordering.
   `get_custom_groups()` also returns groups registered in code through the
@@ -116,7 +117,7 @@ directly and never write the row yourself.
   `elementor/element/after_section_end` (inject fluid unit), `elementor/ajax/register_actions`
   (editor AJAX), `elementor/editor/*_enqueue_*` (assets), `elementor/css-file/post/parse` +
   `elementor/files/css/selectors` (generated-CSS cleanup), `elementor/frontend/after_register_styles`
-  (typed-arithmetic `@supports` block as inline style on `elementor-frontend`; not `after_enqueue_styles`,
+  (screen width and typed-arithmetic `@supports` block as inline style on `elementor-frontend`; not `after_enqueue_styles`,
   which can run after the handle already printed).
 - `admin_menu`, `admin_enqueue_scripts`, `wp_ajax_fluid_design_system_admin_action` (admin UI; nonce
   `fluid_design_system_ajax_nonce`).
@@ -157,6 +158,11 @@ save   (After):  DataManager.invalidate()   (published Kit only)
   terms: the legacy px-only term for engines without CSS typed arithmetic and the unit-aware term,
   picked by `--arts-fluid-typed` / `--arts-fluid-vw` / `--arts-fluid-px`, which only the
   `@supports (width: calc(1px * (1px / 1px)))` block sets (JS `FORMULA` in `constants/STYLES.ts`).
+  Both terms take the screen width from `--arts-fluid-screen`, `100vw` registered as a `<length>` on `:root`: iOS
+  Safari drops the CSS transitions of an element with a viewport unit in its own styles whenever its toolbar moves,
+  and an element inherits a registered length without the unit. So never write `100vw` into the formula itself.
+  Values typed into a control are stored as the whole formula: `Units::optimize_fluid_css_post_parse()` updates the
+  ones saved by older versions as Elementor writes its CSS.
   Missing block = the legacy result, never a broken value. `parseClampFormula()` reads only
   `min(A, B)` and `calc((A)`, so formulas saved by older versions still parse. Changing the formula:
   regenerate the fixture; the release's version bump clears Elementor's CSS once (arts/base

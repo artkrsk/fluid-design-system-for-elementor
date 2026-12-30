@@ -26,6 +26,7 @@ class CSSVariablesTest extends TestCase {
 		$this->assertSame( '--arts-fluid-max-screen', CSSVariables::CSS_VAR_MAX_SCREEN );
 		$this->assertSame( '--arts-fluid-max-screen-value', CSSVariables::CSS_VAR_MAX_SCREEN_VALUE );
 		$this->assertSame( '--arts-fluid-screen-diff', CSSVariables::CSS_VAR_SCREEN_DIFF );
+		$this->assertSame( '--arts-fluid-screen', CSSVariables::CSS_VAR_SCREEN );
 		$this->assertSame( '--arts-fluid-typed', CSSVariables::CSS_VAR_TYPED );
 		$this->assertSame( '--arts-fluid-vw', CSSVariables::CSS_VAR_VW );
 		$this->assertSame( '--arts-fluid-px', CSSVariables::CSS_VAR_PX );
@@ -53,7 +54,7 @@ class CSSVariablesTest extends TestCase {
 		$expected = 'clamp('
 			. 'min({{min.size}}{{min.unit}}, {{max.size}}{{max.unit}}), '
 			. 'calc(({{min.size}}{{min.unit}})'
-			. ' + (({{max.size}} - {{min.size}}) * ((100vw - var(--arts-fluid-min-screen-value) * 1px) / var(--arts-fluid-screen-diff)) * (1 - var(--arts-fluid-typed, 0)))'
+			. ' + (({{max.size}} - {{min.size}}) * ((var(--arts-fluid-screen, 100vw) - var(--arts-fluid-min-screen-value) * 1px) / var(--arts-fluid-screen-diff)) * (1 - var(--arts-fluid-typed, 0)))'
 			. ' + (({{max.size}}{{max.unit}} - {{min.size}}{{min.unit}}) * ((var(--arts-fluid-vw, 0) - var(--arts-fluid-min-screen-value) * var(--arts-fluid-px, 1)) / (var(--arts-fluid-screen-diff) * var(--arts-fluid-px, 1))) * var(--arts-fluid-typed, 0))'
 			. '), '
 			. 'max({{min.size}}{{min.unit}}, {{max.size}}{{max.unit}})'
@@ -67,7 +68,7 @@ class CSSVariablesTest extends TestCase {
 		$expected = 'clamp('
 			. 'min({{min.size}}{{min.unit}}, {{max.size}}{{max.unit}}), '
 			. 'calc(({{min.size}}{{min.unit}})'
-			. ' + (({{max.size}} - {{min.size}}) * ((100vw - 400 * 1px) / (1200 - 400)) * (1 - var(--arts-fluid-typed, 0)))'
+			. ' + (({{max.size}} - {{min.size}}) * ((var(--arts-fluid-screen, 100vw) - 400 * 1px) / (1200 - 400)) * (1 - var(--arts-fluid-typed, 0)))'
 			. ' + (({{max.size}}{{max.unit}} - {{min.size}}{{min.unit}}) * ((var(--arts-fluid-vw, 0) - 400 * var(--arts-fluid-px, 1)) / ((1200 - 400) * var(--arts-fluid-px, 1))) * var(--arts-fluid-typed, 0))'
 			. '), '
 			. 'max({{min.size}}{{min.unit}}, {{max.size}}{{max.unit}})'
@@ -107,7 +108,7 @@ class CSSVariablesTest extends TestCase {
 
 	public function test_typed_arithmetic_css_sets_switch_vars_behind_supports(): void {
 		$this->assertSame(
-			'@supports (width: calc(1px * (1px / 1px))) { :root { --arts-fluid-typed: 1; --arts-fluid-vw: 100vw; --arts-fluid-px: 1px; } }',
+			'@supports (width: calc(1px * (1px / 1px))) { :root { --arts-fluid-typed: 1; --arts-fluid-vw: var(--arts-fluid-screen, 100vw); --arts-fluid-px: 1px; } }',
 			CSSVariables::get_typed_arithmetic_css()
 		);
 	}
@@ -134,7 +135,7 @@ class CSSVariablesTest extends TestCase {
 	public function test_clamp_formula_mixes_custom_min_with_global_max(): void {
 		$formula = CSSVariables::get_clamp_formula( 'min', 'max', '360', null );
 
-		$this->assertStringContainsString( '(100vw - 360 * 1px)', $formula );
+		$this->assertStringContainsString( '(var(--arts-fluid-screen, 100vw) - 360 * 1px)', $formula );
 		$this->assertStringContainsString( '/ var(--arts-fluid-screen-diff)', $formula );
 		$this->assertStringContainsString( '- 360 * var(--arts-fluid-px, 1)', $formula );
 	}

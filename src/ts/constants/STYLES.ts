@@ -17,10 +17,13 @@ export const FORMULA = {
   /** Global max minus min screen width, unitless */
   VAR_SCREEN_DIFF: '--arts-fluid-screen-diff',
 
+  /** The screen width, registered as a length on :root (CSSVariables::get_screen_css()) */
+  VAR_SCREEN: '--arts-fluid-screen',
+
   /** 1 inside the typed-arithmetic @supports block, unset (0) elsewhere */
   VAR_TYPED: '--arts-fluid-typed',
 
-  /** 100vw inside the typed-arithmetic @supports block, unset (0) elsewhere */
+  /** The screen width inside the typed-arithmetic @supports block, unset (0) elsewhere */
   VAR_VW: '--arts-fluid-vw',
 
   /** 1px inside the typed-arithmetic @supports block, unset (1) elsewhere */

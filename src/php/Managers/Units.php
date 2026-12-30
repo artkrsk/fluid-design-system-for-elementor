@@ -169,7 +169,8 @@ class Units extends BaseManager {
 	/**
 	 * Hooked to elementor/css-file/post/parse.
 	 * 1. Strips leaked 'fluid' unit from compound CSS properties (e.g. background-position).
-	 * 2. Simplifies clamp() when min=max for :root preset variables.
+	 * 2. Points stored formulas at the root's screen width.
+	 * 3. Simplifies clamp() when min=max for :root preset variables.
 	 */
 	public function optimize_fluid_css_post_parse( \Elementor\Core\Files\CSS\Base $css_file ): void {
 		$stylesheet = $css_file->get_stylesheet();
@@ -201,9 +202,9 @@ class Units extends BaseManager {
 						continue;
 					}
 
-					// Strip leaked 'fluid' unit from cross-control CSS references
+					// Strip leaked 'fluid' unit from cross-control CSS references, update stored formulas
 					if ( strpos( $value, 'fluid' ) !== false ) {
-						$cleaned = preg_replace( '/(?<=\))\s*fluid(?=\s|;|$)/', '', $value );
+						$cleaned = preg_replace( '/(?<=\))\s*fluid(?=\s|;|$)/', '', CSSVariables::read_screen_from_root( $value ) );
 
 						if ( is_string( $cleaned ) && $cleaned !== $value ) {
 							$optimized_properties[ $property ] = $cleaned;
@@ -230,11 +231,31 @@ class Units extends BaseManager {
 				}
 
 				if ( $needs_update ) {
-					$query = ( $device !== 'all' ) ? array() : null;
-					$stylesheet->add_rules( $selector, $optimized_properties, $query );
+					$stylesheet->add_rules( $selector, $optimized_properties, $this->get_device_query( (string) $device ) );
 				}
 			}
 		}
+	}
+
+	/**
+	 * The query add_rules() takes, from the key get_rules() files a rule under: 'max_mobile' or
+	 * 'min_tablet-max_laptop'. An empty query would write the device's rule for every screen.
+	 *
+	 * @return array<string, string>|null
+	 */
+	private function get_device_query( string $device ): ?array {
+		if ( $device === 'all' ) {
+			return null;
+		}
+
+		$query = array();
+
+		foreach ( explode( '-', $device ) as $endpoint ) {
+			list( $bound, $name ) = array_pad( explode( '_', $endpoint, 2 ), 2, '' );
+			$query[ $bound ]      = $name;
+		}
+
+		return $query;
 	}
 
 	/**
