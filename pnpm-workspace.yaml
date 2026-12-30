@@ -14,8 +14,6 @@ overrides:
   ws: ^8.23.0
   # @wordpress/env pins rimraf 5 (glob 10, minimatch 9)
   '@wordpress/env>rimraf': ^6.1.4
-  # archiver pins readdir-glob 3 (minimatch 10)
-  'archiver>readdir-glob': ^4.0.0
 
 allowBuilds:
   # sass pulls @parcel/watcher for its own CLI --watch, which this build never uses
