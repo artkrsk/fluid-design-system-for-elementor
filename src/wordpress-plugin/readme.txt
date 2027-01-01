@@ -31,9 +31,13 @@ With just a few clicks, you can:
 
 Say goodbye to manually tweaking every breakpoint. Say hello to automatic, intelligent design scaling with organized preset management.
 
-= ✅ Used in Velum and Trigger themes =
+= ✅ Used in these themes =
 
-My portfolio themes [Velum](https://artemsemkin.com/themes/velum/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=fluid-design-system-for-elementor) and [Trigger](https://artemsemkin.com/themes/trigger/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=fluid-design-system-for-elementor) both require Fluid Design System: their type and spacing come from its presets.
+These portfolio themes take their spacing from this plugin's presets. Each has a live demo:
+
+* **[Velum](https://artemsemkin.com/themes/velum/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=fluid-design-system-for-elementor)**: for architects and interior designers
+* **[Trigger](https://artemsemkin.com/themes/trigger/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=fluid-design-system-for-elementor)**: for photographers and filmmakers
+* **[Asli](https://artemsemkin.com/themes/asli/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=fluid-design-system-for-elementor)**: for photographers and creative studios
 
 == How It Works ==
 
